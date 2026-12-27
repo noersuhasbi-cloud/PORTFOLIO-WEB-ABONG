@@ -187,7 +187,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                   className="inline-flex items-center gap-2 text-xs font-semibold text-[#026AA7] transition-colors hover:text-[#033E6B]"
                 >
                   <FileText className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
-                  <span>Open Printable Executive Profile / CV</span>
+                  <span>Open Printable Profile / CV</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -398,7 +398,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                   onClick={onOpenCv}
                   className="w-fit transition-colors hover:text-[#0284C7]"
                 >
-                  Executive Profile &amp; CV
+                  Professional Profile &amp; CV
                 </button>
               </div>
             </div>

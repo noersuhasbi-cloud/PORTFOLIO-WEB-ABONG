@@ -160,7 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   aria-hidden="true"
                   className={`h-1.5 w-12 rounded-full ${KPI_GRADIENT_BARS[idx] ?? 'bg-[#0284C7]'}`}
                 />
-                <div className="mt-4 font-display text-[2rem] font-extrabold leading-none tracking-[-0.025em] tabular-nums text-[#212529] lg:text-[1.7rem] xl:text-[2.1rem] 2xl:text-[2.3rem]">
+                <div className="mt-4 whitespace-nowrap font-display text-[2rem] font-extrabold leading-none tracking-[-0.025em] tabular-nums text-[#212529] lg:text-[1.5rem] xl:text-[1.95rem] 2xl:text-[2.2rem]">
                   {kpi.value}
                 </div>
                 <div className="mt-2.5 text-sm font-semibold leading-snug text-[#212529]">

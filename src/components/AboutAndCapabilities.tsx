@@ -90,7 +90,7 @@ export const AboutAndCapabilities: React.FC = () => {
                       </svg>
 
                       <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-medium">
-                        <span className="text-[#495057]">Executive Profile</span>
+                        <span className="text-[#495057]">Professional Profile</span>
                         <span className="relative z-10 inline-flex shrink-0 items-center rounded-full border border-[#BAE6FD]/80 bg-[#FFFFFF]/92 px-2.5 py-0.5 text-[11px] font-semibold text-[#033E6B] shadow-2xs backdrop-blur-[2px]">
                           Jakarta · ID
                         </span>

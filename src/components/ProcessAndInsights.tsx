@@ -97,11 +97,11 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
                 Verified Credentials &amp; Education
               </span>
               <h2 className="mt-3.5 font-display text-3xl font-extrabold tracking-[-0.025em] text-[#212529] sm:text-[2.5rem]">
-                Certifications &amp; Executive Rigor.
+                Certifications &amp; Strategic Rigor.
               </h2>
             </div>
             <p className="max-w-[46ch] text-sm leading-[1.65] text-[#495057]">
-              Official technical ERP &amp; AI certifications anchored by global executive strategy programs and communication science.
+              Official technical ERP &amp; AI certifications anchored by global business strategy coursework and communication science.
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#0369A1]">
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>LinkedIn Editorial Desk · {profile.linkedinFollowers} Executive Network</span>
+                  <span>LinkedIn Editorial Desk · {profile.linkedinFollowers} Professional Network</span>
                 </div>
                 <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.025em] text-[#212529] sm:text-3xl">
                   Thought Leadership &amp; Field Essays.

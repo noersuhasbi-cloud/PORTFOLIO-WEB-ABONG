@@ -163,7 +163,7 @@ export const PORTFOLIO_DATA = {
     linkedinDisplay: 'linkedin.com/in/noersuhasbi',
     linkedinFollowers: '13K+',
     portraitUrl: MEDIA_ASSETS.portraitImg,
-    portraitBadge: 'Odoo 17 Certified · Lead Specialist',
+    portraitBadge: 'Odoo 17 Certified · Functional Consultant',
   },
 
   navigation: [
@@ -183,7 +183,7 @@ export const PORTFOLIO_DATA = {
     subheadline:
       'IT Project Manager, Solution Architect, and Certified Odoo 17 Functional Consultant with 5+ years spanning commercial strategy, technical persuasion, and enterprise ERP delivery. Combining hands-on multi-brand retail, healthcare, and F&B systems architecture with enterprise pre-sales execution to turn stalled initiatives into measurable operational scale.',
     primaryCta: 'Explore 12 Case Studies',
-    secondaryCta: 'Executive Profile & Credentials',
+    secondaryCta: 'Professional Profile & Credentials',
     proofPills: [
       {
         id: 'medical-erp-turnaround',
@@ -226,7 +226,7 @@ export const PORTFOLIO_DATA = {
     {
       value: '5+ Yrs',
       label: 'Commercial Strategy & ERP Delivery',
-      sublabel: 'Multi-Industry Systems & Commercial Lead',
+      sublabel: 'Multi-Industry Systems & Commercial Track',
       accent: 'cobalt',
     },
     {
@@ -242,15 +242,15 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
     },
     {
-      value: '100%',
-      label: 'Regulatory & Audit Compliance',
-      sublabel: 'Satu Sehat, Bea Cukai & Enterprise IT Governance',
+      value: 'Audit-Ready',
+      label: 'Regulatory & Compliance Delivery',
+      sublabel: 'Kemenkes (Satu Sehat), Bea Cukai & IT Governance',
       accent: 'cobalt',
     },
     {
       value: '13K+',
       label: 'LinkedIn & 6.5K+ Biz Network',
-      sublabel: 'Executive Thought Leadership & Community Reach',
+      sublabel: 'Thought Leadership & Community Reach',
       accent: 'cobalt',
     },
   ] as KpiMetric[],
@@ -1402,7 +1402,7 @@ export const PORTFOLIO_DATA = {
   contact: {
     headline: 'Looking for a Turnaround Lead, Solution Architect, or Commercial Systems Strategist?',
     subtext:
-      'Available for enterprise ERP leadership mandates, high-stakes ERP turnarounds, multi-branch retail/POS product architecture, and advisory engagements.',
+      'Available for enterprise ERP delivery roles, high-stakes system turnarounds, multi-brand retail/POS architecture, and advisory engagements.',
     topics: [
       'Full-Time ERP Leadership Role',
       'ERP Turnaround & Solution Advisory',
