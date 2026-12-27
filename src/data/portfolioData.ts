@@ -225,8 +225,8 @@ export const PORTFOLIO_DATA = {
   kpis: [
     {
       value: '5+ Yrs',
-      label: 'End-to-End ERP Leadership',
-      sublabel: 'Multi-Industry & Fast-Track Lead Specialist',
+      label: 'Commercial Strategy & ERP Delivery',
+      sublabel: 'Multi-Industry Systems & Commercial Lead',
       accent: 'cobalt',
     },
     {
@@ -1284,7 +1284,7 @@ export const PORTFOLIO_DATA = {
       readTime: '6 min read',
       publishedLabel: 'Case Essay · LinkedIn',
       excerpt:
-        'When an international plastic surgery clinic is operating live without Satu Sehat & Bea Cukai compliance after a year of ERP deadlock, perfection is your biggest liability.',
+        'When a multi-branch aesthetic & surgical clinic is operating live without Kemenkes (Satu Sehat) & Bea Cukai compliance after a year of ERP deadlock, perfection is your biggest liability.',
       keyTakeaways: [
         'Abandon the all-or-nothing cutover whenever regulatory exposure (Satu Sehat, Bea Cukai) is actively compounding.',
         'Dedicate the opening analysis phase strictly to forensic scope clarity and data hygiene—never rushing broken configs into production.',

@@ -31,9 +31,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="flex flex-col justify-center lg:col-span-6 lg:py-4">
             <div>
               {/* Eyebrow: Clean Inter Semibold Soft Ocean Blue Pill */}
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-1.5 text-xs font-semibold text-[#0369A1]">
+              <div className="inline-flex max-w-full items-start gap-2 rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-1.5 text-left text-xs font-semibold text-[#0369A1] sm:items-center">
                 <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284C7]"
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284C7] sm:mt-0"
                   aria-hidden="true"
                 />
                 <span>{hero.eyebrow}</span>
@@ -146,13 +146,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* C. Giant KPI Impact Strip (Unified Ocean Blue Gradient Bar Progression) */}
       <div className="border-y border-[#E5EAF0] bg-[#F8FBFE]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 divide-y divide-[#E5EAF0] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x">
+          <div className="grid grid-cols-1 divide-y divide-[#E5EAF0] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:gap-5 xl:gap-6">
             {kpis.map((kpi, idx) => (
               <div
                 key={kpi.label}
-                className={`reveal-item relative py-7 sm:px-5 lg:py-10 ${
-                  idx === 0 ? 'lg:pl-0' : ''
-                } ${idx === kpis.length - 1 ? 'lg:pr-0 sm:col-span-2 lg:col-span-1' : ''} ${
+                className={`reveal-item relative flex flex-col py-7 sm:px-5 lg:px-0 lg:py-9 ${
+                  idx > 0 ? 'lg:border-l lg:border-[#E5EAF0] lg:pl-5 xl:pl-6' : ''
+                } ${idx === kpis.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''} ${
                   idx === 1 || idx === 3 ? 'sm:border-l sm:border-[#E5EAF0]' : ''
                 } ${idx >= 2 ? 'sm:border-t sm:border-[#E5EAF0] lg:border-t-0' : ''}`}
               >
@@ -160,10 +160,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   aria-hidden="true"
                   className={`h-1.5 w-12 rounded-full ${KPI_GRADIENT_BARS[idx] ?? 'bg-[#0284C7]'}`}
                 />
-                <div className="mt-4 font-display text-[2.1rem] font-extrabold leading-none tracking-[-0.025em] tabular-nums text-[#212529] xl:text-[2.45rem]">
+                <div className="mt-4 font-display text-[2rem] font-extrabold leading-none tracking-[-0.025em] tabular-nums text-[#212529] lg:text-[1.7rem] xl:text-[2.1rem] 2xl:text-[2.3rem]">
                   {kpi.value}
                 </div>
-                <div className="mt-2.5 text-sm font-semibold text-[#212529]">
+                <div className="mt-2.5 text-sm font-semibold leading-snug text-[#212529]">
                   {kpi.label}
                 </div>
                 <div className="mt-1 text-xs leading-relaxed text-[#6C757D]">

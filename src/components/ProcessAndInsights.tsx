@@ -105,9 +105,9 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
             {/* Flagship Deep Ocean Navy Official Certifications Card (5 cols) */}
-            <div className="reveal-item relative overflow-hidden rounded-2xl bg-[#033E6B] p-7 text-[#FFFFFF] shadow-md lg:col-span-5">
+            <div className="reveal-item relative flex h-full flex-col overflow-hidden rounded-2xl bg-[#033E6B] p-6 text-[#FFFFFF] shadow-md sm:p-7 lg:col-span-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute right-0 top-0 h-36 w-36"
@@ -118,7 +118,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
                 </svg>
               </div>
 
-              <div className="relative z-10 flex h-full flex-col justify-between">
+              <div className="relative z-10 flex h-full flex-1 flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#7DD3FC]">
@@ -161,8 +161,8 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
             </div>
 
             {/* Crisp White / Ocean Mist Academic & Executive Education Bento Card (7 cols) */}
-            <div className="reveal-item rounded-2xl border border-[#E5EAF0] bg-[#F8FBFE] p-7 lg:col-span-7">
-              <div className="flex items-center justify-between border-b border-[#E5EAF0] pb-4">
+            <div className="reveal-item flex h-full flex-col rounded-2xl border border-[#E5EAF0] bg-[#F8FBFE] p-6 sm:p-7 lg:col-span-7">
+              <div className="flex items-center justify-between gap-3 border-b border-[#E5EAF0] pb-4">
                 <div>
                   <span className="text-xs font-semibold text-[#0369A1]">
                     Executive Strategy &amp; Academic Rigor
@@ -171,16 +171,16 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
                     Strategy, Innovation &amp; Communication
                   </h3>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] text-[#033E6B]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] text-[#033E6B]">
                   <GraduationCap className="h-5 w-5" aria-hidden="true" />
                 </div>
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
                 {education.map((edu) => (
                   <div
                     key={edu.institution}
-                    className="rounded-xl border border-[#E5EAF0] bg-[#FFFFFF] p-4 shadow-2xs"
+                    className="flex flex-col rounded-xl border border-[#E5EAF0] bg-[#FFFFFF] p-4 shadow-2xs"
                   >
                     <h4 className="font-display text-sm font-bold text-[#212529]">
                       {edu.institution}

@@ -67,37 +67,39 @@ export const AboutAndCapabilities: React.FC = () => {
                   ) : (
                     /* Pure White Editorial Portrait Slot with Iconic Ocean Blue Concentric Geometric Arcs */
                     <div className="relative flex h-full w-full flex-col justify-between bg-[#FFFFFF] p-7 text-[#212529]">
-                      {/* Upper-Right Concentric Ocean Blue Geometric Arcs */}
+                      {/* Upper-Right Concentric Ocean Blue Geometric Arcs (recessed for header legibility) */}
                       <svg
                         viewBox="0 0 180 180"
-                        className="pointer-events-none absolute right-0 top-0 h-44 w-44"
+                        className="pointer-events-none absolute -right-5 -top-5 h-36 w-36 opacity-75 sm:h-40 sm:w-40"
                         aria-hidden="true"
                       >
                         <path d="M180 0 V150 A150 150 0 0 1 30 0 Z" fill="#E0F2FE" />
-                        <path d="M180 0 V108 A108 108 0 0 1 72 0 Z" fill="#7DD3FC" fillOpacity="0.6" />
-                        <path d="M180 0 V66 A66 66 0 0 1 114 0 Z" fill="#0284C7" />
+                        <path d="M180 0 V108 A108 108 0 0 1 72 0 Z" fill="#7DD3FC" fillOpacity="0.5" />
+                        <path d="M180 0 V66 A66 66 0 0 1 114 0 Z" fill="#0284C7" fillOpacity="0.85" />
                       </svg>
 
                       {/* Bottom-Left Subtle Ocean Mist Arc */}
                       <svg
                         viewBox="0 0 140 140"
-                        className="pointer-events-none absolute bottom-0 left-0 h-32 w-32"
+                        className="pointer-events-none absolute -bottom-3 -left-3 h-28 w-28 opacity-80 sm:h-32 sm:w-32"
                         aria-hidden="true"
                       >
                         <path d="M0 140 V28 A112 112 0 0 1 112 140 Z" fill="#F0F9FF" />
-                        <path d="M0 140 V74 A66 66 0 0 1 66 140 Z" fill="#BAE6FD" fillOpacity="0.65" />
+                        <path d="M0 140 V74 A66 66 0 0 1 66 140 Z" fill="#BAE6FD" fillOpacity="0.6" />
                         <path d="M0 140 V108 A32 32 0 0 1 32 140 Z" fill="#033E6B" />
                       </svg>
 
-                      <div className="relative z-10 flex items-center justify-between text-xs font-medium text-[#6C757D]">
-                        <span>Executive Profile</span>
-                        <span>Jakarta · ID</span>
+                      <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-medium">
+                        <span className="text-[#495057]">Executive Profile</span>
+                        <span className="relative z-10 inline-flex shrink-0 items-center rounded-full border border-[#BAE6FD]/80 bg-[#FFFFFF]/92 px-2.5 py-0.5 text-[11px] font-semibold text-[#033E6B] shadow-2xs backdrop-blur-[2px]">
+                          Jakarta · ID
+                        </span>
                       </div>
 
                       <div className="relative z-10 my-auto flex flex-col items-center text-center">
                         <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-[#FFFFFF] bg-gradient-to-br from-[#033E6B] via-[#026AA7] to-[#0284C7] shadow-[0_10px_28px_rgba(3,62,107,0.18)]">
                           <span className="font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF]">
-                            MS
+                            NS
                           </span>
                         </div>
                         <div className="mt-5 font-display text-lg font-bold tracking-[-0.02em] text-[#212529]">
@@ -115,16 +117,16 @@ export const AboutAndCapabilities: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="relative z-10 flex items-center justify-between border-t border-[#E5EAF0] pt-3.5 text-xs font-medium text-[#6C757D]">
-                        <span>B.A. Candidate · Comm. (UT)</span>
-                        <span className="tabular-nums">5+ Yrs ERP Lead</span>
+                      <div className="relative z-10 flex items-center justify-between gap-2 border-t border-[#E5EAF0] pt-3.5 text-xs font-medium text-[#6C757D]">
+                        <span className="truncate">B.A. Candidate · Comm. (UT)</span>
+                        <span className="shrink-0 whitespace-nowrap tabular-nums">5+ Yrs Strategy &amp; ERP</span>
                       </div>
                     </div>
                   )}
                 </div>
 
                 {/* Floating Credential Badge */}
-                <div className="mt-4 inline-flex items-center gap-3 rounded-xl border border-[#BAE6FD] bg-[#FFFFFF] px-4 py-3 shadow-[0_10px_28px_rgba(3,62,107,0.1)] sm:absolute sm:bottom-0 sm:-right-3 sm:mt-0">
+                <div className="mt-4 inline-flex max-w-full items-center gap-3 rounded-xl border border-[#BAE6FD] bg-[#FFFFFF] px-4 py-3 shadow-[0_10px_28px_rgba(3,62,107,0.1)] sm:absolute sm:bottom-0 sm:right-2 sm:mt-0 lg:-right-2">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#033E6B] text-[#7DD3FC]">
                     <Award className="h-4 w-4" aria-hidden="true" />
                   </span>

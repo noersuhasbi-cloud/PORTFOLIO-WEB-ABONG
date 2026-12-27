@@ -204,7 +204,7 @@ export const HeroBauhausMosaic: React.FC = () => {
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#033E6B] via-[#026AA7] to-[#0284C7] text-[#FFFFFF]">
             <span className="font-display text-lg font-extrabold tracking-tight sm:text-2xl">
-              MS
+              NS
             </span>
           </div>
         )}

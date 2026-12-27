@@ -74,7 +74,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#212529]">
+    <div className="min-h-screen overflow-x-clip bg-[#FFFFFF] text-[#212529]">
       {/* A. Sticky Minimalist Header */}
       <Header
         activeSection={activeSection}
