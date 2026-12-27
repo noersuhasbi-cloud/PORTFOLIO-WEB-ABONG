@@ -79,7 +79,7 @@ export const ArticleReaderModal: React.FC<ArticleReaderModalProps> = ({
           <div className="mt-4 flex items-center gap-2 text-xs text-[#6C757D]">
             <span className="font-semibold text-[#212529]">{profile.fullName}</span>
             <span aria-hidden="true">·</span>
-            <span>Senior ERP Project Manager &amp; Solution Architect</span>
+            <span>ERP Project Manager &amp; Solution Architect</span>
           </div>
 
           {/* Executive Key Takeaways */}

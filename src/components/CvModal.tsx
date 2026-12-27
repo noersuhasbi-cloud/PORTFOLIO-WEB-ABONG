@@ -13,7 +13,7 @@ export const CvModal: React.FC<CvModalProps> = ({
   onClose,
   onContactClick,
 }) => {
-  const { profile, cv, kpis, credentials, education } = PORTFOLIO_DATA;
+  const { profile, cv, kpis, credentials, speaking, education } = PORTFOLIO_DATA;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -198,7 +198,7 @@ export const CvModal: React.FC<CvModalProps> = ({
           <section className="cv-avoid-break mt-8 grid grid-cols-1 gap-6 border-t border-[#E5EAF0] pt-6 sm:grid-cols-2">
             <div>
               <h3 className="text-xs font-bold text-[#0369A1]">
-                Official Certifications
+                Technical &amp; Product Credentials
               </h3>
               <div className="mt-3 space-y-3">
                 {credentials.map((cred) => (
@@ -220,7 +220,7 @@ export const CvModal: React.FC<CvModalProps> = ({
 
             <div>
               <h3 className="text-xs font-bold text-[#0369A1]">
-                Academic &amp; Executive Education
+                Executive Strategy &amp; Academic Rigor
               </h3>
               <div className="mt-3 space-y-3">
                 {education.map((edu) => (
@@ -236,6 +236,38 @@ export const CvModal: React.FC<CvModalProps> = ({
               </div>
             </div>
           </section>
+
+          {/* Guest Speaking & Workshops */}
+          {speaking.length > 0 && (
+            <section className="cv-avoid-break mt-7 border-t border-[#E5EAF0] pt-5">
+              <h3 className="text-xs font-bold text-[#0369A1]">
+                Guest Speaking &amp; Workshops
+              </h3>
+              <div className="mt-3 space-y-2.5">
+                {speaking.map((talk) => (
+                  <div
+                    key={`${talk.organization}-${talk.date}`}
+                    className="rounded-lg border border-[#E5EAF0] bg-[#F8FBFE] p-3.5"
+                  >
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="text-xs font-bold text-[#212529]">
+                        {talk.organization}
+                      </div>
+                      <span className="inline-flex shrink-0 self-start whitespace-nowrap rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[#0369A1]">
+                        {talk.date}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-[#026AA7]">
+                      {talk.role} · {talk.topic}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#495057]">
+                      {talk.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Core Competencies */}
           <section className="cv-avoid-break mt-7 border-t border-[#E5EAF0] pt-5">

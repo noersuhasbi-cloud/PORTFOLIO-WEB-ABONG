@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   GraduationCap,
+  Mic,
   ShieldCheck,
 } from 'lucide-react';
 import { EditorialArticle, PORTFOLIO_DATA } from '../data/portfolioData';
@@ -23,7 +24,7 @@ const STEP_TONES = [
 export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
   onSelectArticle,
 }) => {
-  const { methodology, credentials, education, articles, profile } = PORTFOLIO_DATA;
+  const { methodology, credentials, speaking, education, articles, profile } = PORTFOLIO_DATA;
 
   return (
     <>
@@ -38,7 +39,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
               Turnaround Methodology
             </span>
             <h2 className="mt-3.5 font-display text-3xl font-extrabold tracking-[-0.025em] text-[#212529] sm:text-[2.45rem]">
-              Five Disciplined Phases From Deadlock to Scale.
+              Turnaround Methodology — 5 Disciplined Phases: From Deadlock to Scale
             </h2>
             <p className="mt-3.5 text-sm leading-[1.68] text-[#495057] sm:text-[15px]">
               A battle-tested delivery sequence engineered to neutralize compliance risk early while protecting daily commercial throughput.
@@ -121,7 +122,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#7DD3FC]">
-                      Official Certifications
+                      Technical &amp; Product Credentials
                     </span>
                     <ShieldCheck className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
                   </div>
@@ -154,7 +155,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
                 </div>
 
                 <div className="mt-6 border-t border-white/15 pt-4 text-xs text-[#E0F2FE]/75">
-                  Independently verifiable via Odoo S.A. &amp; Microsoft Credential Registries
+                  Independently verifiable via Odoo Software Indonesia &amp; Microsoft Credential Registries
                 </div>
               </div>
             </div>
@@ -164,7 +165,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
               <div className="flex items-center justify-between border-b border-[#E5EAF0] pb-4">
                 <div>
                   <span className="text-xs font-semibold text-[#0369A1]">
-                    Academic &amp; Executive Education
+                    Executive Strategy &amp; Academic Rigor
                   </span>
                   <h3 className="mt-1 font-display text-xl font-bold text-[#212529]">
                     Strategy, Innovation &amp; Communication
@@ -195,6 +196,41 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Guest Speaking & Academic Workshops */}
+          {speaking.length > 0 && (
+            <div className="reveal-item mt-6 rounded-2xl border border-[#BAE6FD] bg-[#F8FBFE] p-6 shadow-2xs sm:p-7">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#033E6B]">
+                    <Mic className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
+                  </div>
+                  {speaking.map((talk) => (
+                    <div key={`${talk.organization}-${talk.date}`}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-semibold text-[#0369A1]">
+                          Guest Speaking &amp; Workshops
+                        </span>
+                        <span className="text-[#BAE6FD]" aria-hidden="true">·</span>
+                        <span className="rounded-full border border-[#BAE6FD] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-[#026AA7]">
+                          {talk.date}
+                        </span>
+                      </div>
+                      <h3 className="mt-1 font-display text-lg font-bold leading-snug tracking-[-0.02em] text-[#212529]">
+                        {talk.organization}
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold text-[#026AA7]">
+                        {talk.role} · {talk.topic}
+                      </p>
+                      <p className="mt-2 max-w-[70ch] text-sm leading-[1.6] text-[#495057]">
+                        {talk.summary}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

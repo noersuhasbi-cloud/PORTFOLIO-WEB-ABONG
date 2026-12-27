@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle2, Compass, Cpu, TrendingUp } from 'lucide-react';
+import { Award, Briefcase, CheckCircle2, Compass, Cpu, TrendingUp } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 const PILLAR_TONES = [
@@ -42,7 +42,7 @@ const COMP_TONES = [
 ];
 
 export const AboutAndCapabilities: React.FC = () => {
-  const { about, competencyMatrix, profile } = PORTFOLIO_DATA;
+  const { about, competencyMatrix, commercialEdge, profile } = PORTFOLIO_DATA;
   const [imgFailed, setImgFailed] = useState(false);
   const showPhoto = Boolean(profile.portraitUrl) && !imgFailed;
 
@@ -104,7 +104,7 @@ export const AboutAndCapabilities: React.FC = () => {
                           {profile.fullName}
                         </div>
                         <div className="mt-1.5 max-w-[28ch] text-xs leading-relaxed text-[#495057]">
-                          Senior ERP Project Manager, Solution Architect &amp; Commercial Systems Strategist
+                          ERP Project Manager, Solution Architect &amp; Commercial Systems Strategist
                         </div>
 
                         {/* Unified 3-Tone Ocean Blue Triad */}
@@ -116,7 +116,7 @@ export const AboutAndCapabilities: React.FC = () => {
                       </div>
 
                       <div className="relative z-10 flex items-center justify-between border-t border-[#E5EAF0] pt-3.5 text-xs font-medium text-[#6C757D]">
-                        <span>S1 Communication (UT)</span>
+                        <span>B.A. Candidate · Comm. (UT)</span>
                         <span className="tabular-nums">5+ Yrs ERP Lead</span>
                       </div>
                     </div>
@@ -203,7 +203,7 @@ export const AboutAndCapabilities: React.FC = () => {
               </h2>
             </div>
             <p className="max-w-[46ch] text-sm leading-[1.65] text-[#495057]">
-              End-to-end execution spanning PMP/Hybrid PMO governance, enterprise ERP &amp; API architecture, and commercial retail growth.
+              End-to-end execution spanning Hybrid Waterfall &amp; Agile governance, enterprise ERP &amp; API architecture, and commercial pre-sales.
             </p>
           </div>
 
@@ -255,6 +255,50 @@ export const AboutAndCapabilities: React.FC = () => {
                 </article>
               );
             })}
+          </div>
+
+          {/* Commercial Pre-Sales & Stakeholder Strategy — Executive Differentiator */}
+          <div className="reveal-item mt-8 overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#FFFFFF] shadow-xs">
+            <div
+              className="h-1.5 w-full bg-gradient-to-r from-[#033E6B] via-[#026AA7] to-[#0284C7]"
+              aria-hidden="true"
+            />
+            <div className="flex flex-col justify-between gap-4 border-b border-[#E5EAF0] bg-[#F8FBFE]/70 px-6 py-5 sm:px-7 md:flex-row md:items-end">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#033E6B]">
+                  <Briefcase className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="text-xs font-semibold text-[#0369A1]">
+                    {commercialEdge.eyebrow}
+                  </span>
+                  <h3 className="mt-0.5 font-display text-xl font-bold tracking-[-0.02em] text-[#212529]">
+                    {commercialEdge.title}
+                  </h3>
+                </div>
+              </div>
+              <p className="max-w-[48ch] text-xs leading-[1.65] text-[#495057] sm:text-[13px]">
+                {commercialEdge.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 divide-y divide-[#E5EAF0] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              {commercialEdge.pillars.map((pillar) => (
+                <div key={pillar.title} className="flex flex-col p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-md border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#0369A1]">
+                      {pillar.highlight}
+                    </span>
+                  </div>
+                  <h4 className="mt-3.5 font-display text-[15px] font-bold leading-snug tracking-[-0.015em] text-[#212529]">
+                    {pillar.title}
+                  </h4>
+                  <p className="mt-2 text-[13px] leading-[1.65] text-[#495057]">
+                    {pillar.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

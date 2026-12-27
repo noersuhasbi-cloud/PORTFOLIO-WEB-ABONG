@@ -134,7 +134,7 @@ export interface CareerEntry {
 }
 
 export type InquiryTopic =
-  | 'Full-Time Senior Leadership Role'
+  | 'Full-Time ERP Leadership Role'
   | 'ERP Turnaround & Solution Advisory'
   | 'Product Architecture & Commercial Systems'
   | 'Speaking & Editorial Collaboration';
@@ -155,8 +155,8 @@ export const PORTFOLIO_DATA = {
   profile: {
     fullName: 'Noer Suhasbi',
     wordmark: 'Noer Suhasbi',
-    roleTitle: 'Senior ERP Project Manager, Solution Architect & Commercial Systems Strategist',
-    availability: 'Available for Senior Leadership & ERP Advisory',
+    roleTitle: 'ERP Project Manager, Solution Architect & Commercial Systems Strategist',
+    availability: 'Available for ERP Leadership & Advisory',
     location: 'Jakarta, Indonesia',
     email: 'noersuhasbi@gmail.com',
     linkedinUrl: 'https://www.linkedin.com/in/noersuhasbi/',
@@ -177,11 +177,11 @@ export const PORTFOLIO_DATA = {
   ],
 
   hero: {
-    eyebrow: 'ERP Turnaround · Solution Architecture · Commercial Systems',
+    eyebrow: 'ERP Delivery, Systems Architecture & Commercial Advisory',
     headlineLeading: 'Rescuing Complex Systems. Engineering ',
     headlineHighlight: 'Commercial Growth.',
     subheadline:
-      'Senior IT Project Manager, Solution Architect & Certified Odoo 17 Functional Consultant with 5+ years of end-to-end leadership—uniting Enterprise ERP delivery, multi-branch retail & F&B product architecture, hyperlocal commercial marketing, and executive storytelling.',
+      'IT Project Manager, Solution Architect, and Certified Odoo 17 Functional Consultant with 5+ years spanning commercial strategy, technical persuasion, and enterprise ERP delivery. Combining hands-on multi-brand retail, healthcare, and F&B systems architecture with enterprise pre-sales execution to turn stalled initiatives into measurable operational scale.',
     primaryCta: 'Explore 12 Case Studies',
     secondaryCta: 'Executive Profile & Credentials',
     proofPills: [
@@ -215,10 +215,10 @@ export const PORTFOLIO_DATA = {
   trustStrip: [
     'Odoo 17 Functional Certified',
     'Microsoft AI Product Manager',
-    'University of London (Corporate & Marketing Strategy)',
-    'Harvard Business Review',
-    'Copenhagen Business School',
-    'S1 Communication (UT)',
+    'University of London (Corporate Strategy)',
+    'Copenhagen Business School (Strategic Management)',
+    'Harvard Business Review / School',
+    'B.A. Candidate in Communication Studies (UT)',
     '13K+ LinkedIn Network',
   ],
 
@@ -230,15 +230,15 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
     },
     {
-      value: '8+',
-      label: 'Enterprise ERP Implementations',
-      sublabel: 'Multi-Sector Rollouts, Super Apps & Critical Turnarounds',
+      value: '7',
+      label: 'Full-Cycle ERP Deliveries',
+      sublabel: 'Multi-Sector Rollouts, Super Apps & Critical Rescues',
       accent: 'cobalt',
     },
     {
-      value: '60K–150K',
-      label: 'Active Ecosystem Users',
-      sublabel: 'Consolidated & 150+ Daily Concurrent ERP Operators',
+      value: 'IDR 3B–5B',
+      label: 'Qualified Enterprise Pipeline',
+      sublabel: '15–20 Monthly Discovery & Solution Meetings',
       accent: 'cobalt',
     },
     {
@@ -249,8 +249,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       value: '13K+',
-      label: 'LinkedIn Executive Network',
-      sublabel: '& Organic Thought Leadership Reach',
+      label: 'LinkedIn & 6.5K+ Biz Network',
+      sublabel: 'Executive Thought Leadership & Community Reach',
       accent: 'cobalt',
     },
   ] as KpiMetric[],
@@ -260,7 +260,7 @@ export const PORTFOLIO_DATA = {
     headline:
       "Systems don't fail because of code. They fail when business logic, people, and clarity break down.",
     intro:
-      'Combining a Bachelor of Communication (S1, Universitas Terbuka), 5+ years of hands-on Enterprise ERP leadership, and deep roots in commercial marketing & journalism forges one rare end-to-end operator who can diagnose a database schema in the morning and align a boardroom by afternoon.',
+      'Combining Communication Studies (Universitas Terbuka), 5+ years of hands-on Enterprise ERP delivery, and deep roots in commercial strategy & technical persuasion forges a grounded end-to-end operator who can diagnose a database schema in the morning and align a boardroom by afternoon.',
     pillars: [
       {
         number: '01',
@@ -294,7 +294,7 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
       subtitle: 'Governance, Triage & Delivery Discipline',
       items: [
-        'PMP & Hybrid Waterfall-Agile Governance',
+        'Hybrid Waterfall & Agile Delivery Governance',
         'Business Process Reengineering (BPR)',
         'Requirements Engineering (Bulletproof BRS)',
         'Crisis Turnaround Triage & Partial Go-Live',
@@ -309,7 +309,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Full-Stack Enterprise & Retail Systems',
       items: [
         'Odoo 17 ERP (EMR, Inventory, Manufacturing/BOM, POS, Purchase, Sales, Financials)',
-        'Oracle Apex, Super App & RESTful/WebSocket API Architecture',
+        'Oracle Apex, Super App & API Architecture & Systems Integration',
         'Multi-Branch Retail ERP (FEFO, Multi-UOM, QRIS Telemetry)',
         'Offline-First POS & Immutable Financial Ledgers',
         'ITIL Audit, Python/SQL Diagnostics & AI Product Management',
@@ -330,6 +330,33 @@ export const PORTFOLIO_DATA = {
       ],
     },
   ] as CompetencyColumn[],
+
+  commercialEdge: {
+    eyebrow: 'Commercial Differentiator',
+    title: 'Commercial Pre-Sales & Stakeholder Strategy',
+    subtitle:
+      'Complementing core IT Project Management and Solution Architecture with understated, verifiable enterprise pipeline origination and C-level persuasion.',
+    pillars: [
+      {
+        title: 'Enterprise Pipeline & Discovery Execution',
+        highlight: 'IDR 3B–5B Pipeline',
+        description:
+          'Originated an estimated IDR 3B–5B qualified gross enterprise pipeline across 18 months spanning multi-entity HRIS (up to IDR 1.5B scope), manufacturing ERP (IDR 500M scope), commercial infrastructure, promotional enterprise systems, insurance, and tier-1 automotive workflows.',
+      },
+      {
+        title: 'High-Cadence B2B Engagement',
+        highlight: '15–20 Meetings / Mo',
+        description:
+          'Sourced 100+ raw B2B prospects in 3–5 months, sustaining 15–20 discovery & solution-pitching meetings per month (4–6 weekly, online & onsite) directly with founders, procurement heads, and operational directors.',
+      },
+      {
+        title: 'Executive Persuasion & Cross-Industry Reach',
+        highlight: '6.5K+ Biz · 13K+ LinkedIn',
+        description:
+          'Backed by 6,500+ Jakarta cross-functional business community reach (Sales & Marketing, Procurement, HR, Business Owners), 13,000+ LinkedIn executive network, 1,000+ published articles (271K+ organic views), and technical SEO audits (Screaming Frog / PageSpeed).',
+      },
+    ],
+  },
 
   caseCategories: [
     'All',
@@ -355,7 +382,7 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
       badge: 'Enterprise Delivery',
       visualPattern: 'medical-rescue',
-      role: 'Senior IT Project Manager & Delivery Lead',
+      role: 'IT Project Manager & Delivery Lead',
       sector: 'Healthcare & Specialized Clinics',
       organization: 'BSD International Plastic Surgery Clinical Ecosystem',
       timeline: '5 Months (3m Analysis + 2m Remediation)',
@@ -461,7 +488,7 @@ export const PORTFOLIO_DATA = {
         'Cross-Sector Odoo Functional Blueprints',
         'Super-User UAT & Hypercare Scorecards',
       ],
-      inquiryTopic: 'Full-Time Senior Leadership Role',
+      inquiryTopic: 'Full-Time ERP Leadership Role',
     },
     {
       id: 'super-app-consolidation',
@@ -481,7 +508,7 @@ export const PORTFOLIO_DATA = {
       techStack: [
         'Super App Architecture',
         'Oracle Apex & Custom ERP',
-        'RESTful & WebSocket APIs',
+        'API Architecture & Integration',
         'Unified Loyalty CRM',
         'Cross-Brand Wallet',
       ],
@@ -494,7 +521,7 @@ export const PORTFOLIO_DATA = {
           phase: 'Phase 01',
           title: 'Unified Identity & API Gateway Blueprint',
           detail:
-            'Architected a single SSO customer profile and real-time RESTful/WebSocket API layer synchronizing order events, tier balances, and promo eligibility between mobile endpoints and ERP back-offices.',
+            'Architected a single SSO customer profile and real-time API integration layer synchronizing order events, tier balances, and promo eligibility between mobile endpoints and ERP back-offices.',
         },
         {
           phase: 'Phase 02',
@@ -1082,7 +1109,7 @@ export const PORTFOLIO_DATA = {
       indexLabel: 'Case 12',
       title: 'Executive Storytelling, Journalism & Technical Persuasion (13K+ LinkedIn)',
       shortSummary:
-        'Transforming S1 Communication, national digital media & editorial contributor roots, and SEO discipline into bulletproof BRS documentation, C-Suite alignment decks, and an organic 13K+ LinkedIn authority.',
+        'Transforming Communication Studies, national digital media & editorial contributor roots, and SEO discipline into bulletproof BRS documentation, C-Suite alignment decks, and an organic 13K+ LinkedIn authority.',
       tier: 'tier3',
       categories: ['Blueprints & Editorial'],
       accent: 'cobalt',
@@ -1136,41 +1163,41 @@ export const PORTFOLIO_DATA = {
     {
       number: '01',
       title: 'Diagnose',
-      subtitle: 'Floor Audit & Friction Mapping',
+      subtitle: 'Forensic Audit & Risk Mapping',
       description:
-        'Shadow actual operators on the floor—separating boardroom assumptions from real operational bottlenecks, shadow spreadsheets, and hidden compliance gaps.',
+        'Forensic audit of stalled requirements, vendor bottlenecks, and operational risk.',
       accent: 'cobalt',
     },
     {
       number: '02',
       title: 'Triage',
-      subtitle: 'Compliance Shielding & BRS Lock',
+      subtitle: 'Scope Containment & Partial Go-Live',
       description:
-        'Neutralize acute exposure first (Satu Sehat, Bea Cukai, BPOM, inventory leakage) and lock unambiguous Business Requirement Specifications before build.',
+        'Pragmatic scope containment & Partial Go-Live sequencing to halt financial bleed and restore core operations.',
       accent: 'cobalt',
     },
     {
       number: '03',
       title: 'Architect',
-      subtitle: 'Lean Data & Workflow Design',
+      subtitle: 'ERP, Data & SOP Blueprint',
       description:
-        'Design clean multi-UOM, COA, API, or offline-first POS architectures—stripping feature bloat so the system mirrors how value actually moves.',
+        'End-to-end ERP, data, and SOP blueprint grounded in real field workflows.',
       accent: 'cobalt',
     },
     {
       number: '04',
       title: 'Integrate',
-      subtitle: 'Middle-Ground Phased Cutover',
+      subtitle: 'API & Cross-Module Sync',
       description:
-        'Execute disciplined partial-to-full go-lives and parallel runs that protect live daily revenue operations with zero operational downtime.',
+        'API & cross-module synchronization across finance, inventory, compliance, and operations.',
       accent: 'cobalt',
     },
     {
       number: '05',
       title: 'Adopt & Grow',
-      subtitle: 'Change Management & Commercial Scale',
+      subtitle: 'Training & Commercial Scaling',
       description:
-        'Anchor daily operator adoption through super-user playbooks and executive KPIs that connect clean operational truth directly to commercial growth.',
+        'Executive/user training, change management, and commercial scaling.',
       accent: 'cobalt',
     },
   ] as ProcessStep[],
@@ -1178,40 +1205,51 @@ export const PORTFOLIO_DATA = {
   credentials: [
     {
       title: 'Odoo 17 Functional Certification',
-      issuer: 'Odoo S.A.',
+      issuer: 'Odoo Software Indonesia',
       credentialId: '0000984442',
-      verifiedLabel: 'Official Certified Consultant',
+      verifiedLabel: 'Technical & Product Credential',
       accent: 'cobalt',
     },
     {
       title: 'Microsoft AI Product Manager',
       issuer: 'Microsoft / Coursera Professional Certificate',
       credentialId: 'DQC0W18BCTKS',
-      verifiedLabel: 'AI Product Strategy',
+      verifiedLabel: 'Technical & Product Credential',
       accent: 'cobalt',
     },
   ] as CredentialItem[],
 
+  speaking: [
+    {
+      organization: '180 Degrees Consulting — Universitas Diponegoro (UNDIP)',
+      role: 'Guest Speaker & Workshop Facilitator',
+      topic: 'Enterprise ERP Procurement Processes & Solution Architecture',
+      date: 'August 2026',
+      summary:
+        'Designed and facilitated practical ERP procurement architecture curriculum for management consulting cohorts.',
+    },
+  ],
+
   education: [
     {
-      institution: 'Universitas Terbuka (UT)',
-      programs: ['Bachelor of Communication (S1 Ilmu Komunikasi)'],
-      focus: 'Strategic communication, investigative clarity, journalism & organizational persuasion',
-    },
-    {
       institution: 'University of London',
-      programs: ['Corporate Strategy', 'Business & Marketing Strategies'],
+      programs: ['Corporate Strategy'],
       focus: 'Competitive positioning, market economics & commercial growth architecture',
     },
     {
-      institution: 'Harvard Business Review',
-      programs: ['Business Savvy'],
+      institution: 'Copenhagen Business School',
+      programs: ['Strategic Management'],
+      focus: 'Business model transformation & disciplined innovation execution',
+    },
+    {
+      institution: 'Harvard Business Review / School',
+      programs: ['Business & Strategy Coursework'],
       focus: 'Executive judgment, financial fluency & C-Suite stakeholder alignment',
     },
     {
-      institution: 'Copenhagen Business School',
-      programs: ['Strategic Management & Innovation'],
-      focus: 'Business model transformation & disciplined innovation execution',
+      institution: 'Universitas Terbuka',
+      programs: ['B.A. Candidate in Communication Studies'],
+      focus: 'Strategic communication, investigative clarity, journalism & organizational persuasion',
     },
   ] as EducationItem[],
 
@@ -1284,7 +1322,7 @@ export const PORTFOLIO_DATA = {
 
   cv: {
     executiveSummary:
-      'Senior IT Project Manager, Solution Architect & Certified Odoo 17 Functional Consultant with 5+ years of end-to-end multi-industry leadership. Proven track record rescuing deadlocked enterprise ERPs (5-month medical clinic turnaround to 100% Satu Sehat & Bea Cukai compliance), consolidating 8+ consumer brands into a 60K–150K user Super App (+35% cross-selling), delivering 8+ enterprise ERP implementations, establishing real-time Barcode WMS stock control, and cutting holding financial consolidation time by 48%.',
+      'IT Project Manager, Solution Architect & Certified Odoo 17 Functional Consultant with 5+ years spanning commercial strategy, technical persuasion, and enterprise ERP delivery. Proven track record rescuing deadlocked enterprise ERPs (5-month medical clinic turnaround to 100% Satu Sehat & Bea Cukai compliance), consolidating 8+ consumer brands into a 60K–150K user Super App (+35% cross-selling), delivering 7 full-cycle enterprise ERP implementations, originating an estimated IDR 3B–5B qualified enterprise pipeline (15–20 monthly discovery meetings), and cutting holding financial consolidation time by 48%.',
     experience: [
       {
         period: 'Systems Analysis Mandate',
@@ -1300,14 +1338,14 @@ export const PORTFOLIO_DATA = {
       },
       {
         period: '2.5-Year Fast-Track Tenure',
-        role: 'Lead ERP Specialist & Senior IT Project Manager',
+        role: 'Lead ERP Specialist & IT Project Manager',
         organization: 'Multi-Sector ERP Consulting Practice',
         location: 'Jakarta & Greater BSD, Indonesia',
         summary:
-          'Delivered 8+ enterprise ERP implementations including a critical medical ERP turnaround rescue across Healthcare, Supply Chain, Education, and F&B for 150+ daily concurrent operators.',
+          'Delivered 7 full-cycle enterprise ERP implementations including a critical medical ERP turnaround rescue across Healthcare, Supply Chain, Education, and F&B for 150+ daily concurrent operators.',
         highlights: [
           'Rescued a 1+ year deadlocked BSD plastic surgery clinic ERP in 5 months (3m analysis + 2m remediation) achieving 100% Satu Sehat & Bea Cukai compliance with zero downtime.',
-          'Standardized bulletproof BRS authoring, Hybrid Waterfall-Agile PMO governance, Real-Time Barcode WMS stock control, and holding financial consolidation (-48% close cycle).',
+          'Standardized bulletproof BRS authoring, Hybrid Waterfall & Agile delivery governance, Real-Time Barcode WMS stock control, and holding financial consolidation (-48% close cycle).',
         ],
       },
       {
@@ -1316,9 +1354,9 @@ export const PORTFOLIO_DATA = {
         organization: 'Enterprise Holding & Omnichannel Architecture Programs',
         location: 'Indonesia',
         summary:
-          'Architected multi-brand Super App consolidation (8+ brands, 60K–150K active users) and designed omnichannel skincare & multi-branch laundry synchronization blueprints.',
+          'Architected multi-brand Super App consolidation (8+ brands, 60K–150K active users) and originated IDR 3B–5B qualified enterprise pre-sales pipeline across 18 months (100+ raw B2B prospects, 15–20 monthly discovery meetings).',
         highlights: [
-          'Lifted multi-brand cross-selling by +35% through unified loyalty CRM and real-time RESTful/WebSocket API integration.',
+          'Lifted multi-brand cross-selling by +35% through unified loyalty CRM and API architecture & systems integration.',
           'Designed omnichannel stock-sync workflows, QR garment tracing, and digital-scale intake specifications.',
         ],
       },
@@ -1339,9 +1377,9 @@ export const PORTFOLIO_DATA = {
         organization: 'National Digital Media & Editorial Contributor (13K+ LinkedIn)',
         location: 'Indonesia',
         summary:
-          'Combined S1 Communication (Universitas Terbuka) and journalism roots into enterprise BRS clarity, C-Suite alignment decks, and a 13K+ organic LinkedIn professional audience.',
+          'Combined Communication Studies (Universitas Terbuka), 6,500+ Jakarta cross-functional business community reach, and 1,000+ published articles (271K+ organic views) into enterprise BRS clarity and C-Suite persuasion.',
         highlights: [
-          'Bridges technical engineering teams, frontline staff, and C-Suite decision-makers with zero-jargon precision.',
+          'Bridges technical engineering teams, frontline staff, and C-Suite decision-makers with zero-jargon precision and technical SEO rigor (Screaming Frog / PageSpeed).',
         ],
       },
     ] as CareerEntry[],
@@ -1349,23 +1387,24 @@ export const PORTFOLIO_DATA = {
       'Odoo 17 Functional Architecture',
       'ERP Crisis Turnaround & Triage',
       'Satu Sehat EMR & Bea Cukai Compliance',
-      'Super App & RESTful/WebSocket APIs',
+      'Super App & API Architecture & Systems Integration',
       'Multi-Branch Retail ERP (FEFO, Multi-UOM, BPJPH/BPOM)',
       'Oracle Apex & Holding Financial Consolidation',
       'Barcode WMS & Business Process Reengineering',
       'Offline-First POS & Immutable Ledgers',
       'ITIL Audit & Python/SQL Diagnostics',
-      'Hybrid Waterfall-Agile PMO & Bulletproof BRS',
-      'Omnichannel Sync Blueprints & Hyperlocal Growth SEO',
+      'Hybrid Waterfall & Agile Delivery Governance',
+      'Commercial Pre-Sales & Pipeline Origination',
+      'Omnichannel Sync Blueprints & Technical SEO',
     ],
   },
 
   contact: {
     headline: 'Looking for a Turnaround Lead, Solution Architect, or Commercial Systems Strategist?',
     subtext:
-      'Available for senior enterprise leadership mandates, high-stakes ERP turnarounds, multi-branch retail/POS product architecture, and executive advisory engagements.',
+      'Available for enterprise ERP leadership mandates, high-stakes ERP turnarounds, multi-branch retail/POS product architecture, and advisory engagements.',
     topics: [
-      'Full-Time Senior Leadership Role',
+      'Full-Time ERP Leadership Role',
       'ERP Turnaround & Solution Advisory',
       'Product Architecture & Commercial Systems',
       'Speaking & Editorial Collaboration',

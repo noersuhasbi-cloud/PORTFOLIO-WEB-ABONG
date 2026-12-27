@@ -126,7 +126,7 @@ export default function App() {
       <CvModal
         isOpen={isCvModalOpen}
         onClose={() => setIsCvModalOpen(false)}
-        onContactClick={() => scrollToContact('Full-Time Senior Leadership Role')}
+        onContactClick={() => scrollToContact('Full-Time ERP Leadership Role')}
       />
 
       {/* Inline Editorial Article Reader Modal */}
