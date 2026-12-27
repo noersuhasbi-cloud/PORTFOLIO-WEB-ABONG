@@ -74,7 +74,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0F2537]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#212529]">
       {/* A. Sticky Minimalist Header */}
       <Header
         activeSection={activeSection}
@@ -83,7 +83,7 @@ export default function App() {
 
       {/* Main Content Flow */}
       <main className="no-print">
-        {/* B & C. Executive Split Hero, Bauhaus Mosaic, Trust Bar & 5-Block KPI Strip */}
+        {/* B & C. Executive Split Hero, Ocean Blue Mosaic, Trust Bar & 5-Block KPI Strip */}
         <HeroSection
           onOpenCv={() => setIsCvModalOpen(true)}
           onSelectCaseById={handleSelectCaseById}
@@ -102,7 +102,7 @@ export default function App() {
         {/* G, H & I. 5-Step Turnaround Methodology, Credentials Bento & LinkedIn Insights */}
         <ProcessAndInsights onSelectArticle={setSelectedArticle} />
 
-        {/* J. Executive Split Contact & Swiss-Bauhaus Footer */}
+        {/* J. Executive Split Contact & Ocean Blue Footer */}
         <ContactAndFooter
           preferredTopic={preferredTopic}
           onInquirySubmitted={handleInquirySubmitted}
@@ -140,24 +140,24 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-md rounded-xl border border-[#1D6FA5]/30 bg-[#0F2537] p-4 text-[#FFFFFF] shadow-2xl"
+          className="no-print fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-md rounded-xl border border-[#38BDF8]/30 bg-[#033E6B] p-4 text-[#FFFFFF] shadow-2xl"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#7DD3FC]"
                 aria-hidden="true"
               />
               <div>
-                <div className="font-display text-sm font-bold">
+                <div className="font-display text-sm font-bold text-[#FFFFFF]">
                   Inquiry prepared for {toast.name}
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-white/75">
+                <p className="mt-1 text-xs leading-relaxed text-[#E0F2FE]">
                   Topic: {toast.topic}. Dispatch directly via your email client or await response from {PORTFOLIO_DATA.profile.email}.
                 </p>
                 <a
                   href={toast.mailtoHref}
-                  className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#38BDF8] underline-offset-4 hover:underline"
+                  className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7DD3FC] underline-offset-4 hover:text-[#FFFFFF] hover:underline"
                 >
                   <span>Open Pre-Filled Email Draft</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -168,7 +168,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="p-1 text-white/60 transition-colors hover:text-[#FFFFFF]"
+              className="p-1 text-[#BAE6FD] transition-colors hover:text-[#FFFFFF]"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" aria-hidden="true" />

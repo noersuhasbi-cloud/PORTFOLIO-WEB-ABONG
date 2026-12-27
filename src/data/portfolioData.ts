@@ -1,9 +1,10 @@
 export type CaseStudyCategory =
   | 'All'
-  | 'Flagship Turnaround'
-  | 'Enterprise ERP & Super App'
-  | 'Live Product Builds (ERP & POS)'
-  | 'Research & Editorial';
+  | 'Enterprise Delivery'
+  | 'Live Lab & Prototypes'
+  | 'Blueprints & Editorial';
+
+export type PortfolioTier = 'tier1' | 'tier2' | 'tier3';
 
 export type AccentDomain = 'cobalt' | 'emerald' | 'teal' | 'coral' | 'amber';
 
@@ -39,9 +40,12 @@ export interface CaseStudy {
   indexLabel: string;
   title: string;
   shortSummary: string;
+  tier: PortfolioTier;
   categories: Exclude<CaseStudyCategory, 'All'>[];
   accent: AccentDomain;
-  badge?: string;
+  badge: string;
+  isBlueprint?: boolean;
+  simulatedDatasetNotice?: string;
   visualPattern: CaseVisualPattern;
   role: string;
   sector: string;
@@ -172,7 +176,7 @@ export const PORTFOLIO_DATA = {
   ],
 
   hero: {
-    eyebrow: 'ERP TURNAROUND • SOLUTION ARCHITECTURE • COMMERCIAL SYSTEMS',
+    eyebrow: 'ERP Turnaround · Solution Architecture · Commercial Systems',
     headlineLeading: 'Rescuing Complex Systems. Engineering ',
     headlineHighlight: 'Commercial Growth.',
     subheadline:
@@ -182,7 +186,7 @@ export const PORTFOLIO_DATA = {
     proofPills: [
       {
         id: 'medical-erp-turnaround',
-        accent: 'teal' as AccentDomain,
+        accent: 'cobalt' as AccentDomain,
         title: '5-Month Medical ERP Turnaround',
         detail: '100% Satu Sehat & Bea Cukai Compliance',
       },
@@ -194,13 +198,13 @@ export const PORTFOLIO_DATA = {
       },
       {
         id: 'grocemart-erp-prototype',
-        accent: 'emerald' as AccentDomain,
+        accent: 'teal' as AccentDomain,
         title: 'GroceMart ERP Prototype',
         detail: '8 Modules · 6 Branches · FEFO & BPJPH/BPOM',
       },
       {
         id: 'warkop-pd-28-commerce-os',
-        accent: 'coral' as AccentDomain,
+        accent: 'teal' as AccentDomain,
         title: 'Warkop PD 28 Live Lab',
         detail: 'Offline-First POS + Local Growth Engine',
       },
@@ -228,30 +232,30 @@ export const PORTFOLIO_DATA = {
       value: '8+ & 7+1',
       label: 'Enterprise Rollouts & Rescues',
       sublabel: 'Super Apps, Multi-Sector ERPs & Critical Turnarounds',
-      accent: 'emerald',
+      accent: 'cobalt',
     },
     {
       value: '60K–150K',
       label: 'Active Ecosystem Users',
       sublabel: 'Consolidated & 150+ Daily Concurrent ERP Operators',
-      accent: 'coral',
+      accent: 'cobalt',
     },
     {
       value: '99.2%',
       label: 'Peak Inventory Accuracy',
       sublabel: '& 48% Faster Holding Financial Consolidation',
-      accent: 'teal',
+      accent: 'cobalt',
     },
     {
       value: '13K+',
       label: 'LinkedIn Executive Network',
       sublabel: '& Organic Thought Leadership Reach',
-      accent: 'amber',
+      accent: 'cobalt',
     },
   ] as KpiMetric[],
 
   about: {
-    eyebrow: 'THE UNIFIED ARCHETYPE',
+    eyebrow: 'The Unified Archetype',
     headline:
       "Systems don't fail because of code. They fail when business logic, people, and clarity break down.",
     intro:
@@ -266,14 +270,14 @@ export const PORTFOLIO_DATA = {
       },
       {
         number: '02',
-        accent: 'coral' as AccentDomain,
+        accent: 'cobalt' as AccentDomain,
         title: 'Commercial & Marketing Strategy',
         description:
-          'Connecting backend ledgers to frontline revenue—multi-brand cross-selling (+35%), omnichannel sync (0% oversell), hyperlocal Google Maps & WhatsApp conversion funnels, and high-converting B2B/B2C storefront architecture.',
+          'Connecting backend ledgers to frontline revenue—multi-brand cross-selling (+35%), omnichannel sync architecture, hyperlocal Google Maps & WhatsApp conversion funnels, and high-converting B2B/B2C storefront architecture.',
       },
       {
         number: '03',
-        accent: 'emerald' as AccentDomain,
+        accent: 'cobalt' as AccentDomain,
         title: 'Executive Writing & Change Adoption',
         description:
           'Turning technical ambiguity into airtight Business Requirement Specifications (BRS), aligning C-Suite expectations with frontline operators, converting heavy user resistance into daily adoption, and scaling authority across a 13K+ LinkedIn network.',
@@ -300,7 +304,7 @@ export const PORTFOLIO_DATA = {
       id: 'tech-erp',
       number: '02',
       title: 'Technology, ERP & Product Architecture',
-      accent: 'teal',
+      accent: 'cobalt',
       subtitle: 'Full-Stack Enterprise & Retail Systems',
       items: [
         'Odoo 17 ERP (EMR, Inventory, Manufacturing/BOM, POS, Purchase, Sales, Financials)',
@@ -314,7 +318,7 @@ export const PORTFOLIO_DATA = {
       id: 'domains-growth',
       number: '03',
       title: 'Industry Domains & Commercial Growth',
-      accent: 'coral',
+      accent: 'cobalt',
       subtitle: 'Vertical Mastery & Frontline Revenue',
       items: [
         'Healthcare & Medical Aesthetics (EMR, Satu Sehat, Bea Cukai)',
@@ -328,22 +332,27 @@ export const PORTFOLIO_DATA = {
 
   caseCategories: [
     'All',
-    'Flagship Turnaround',
-    'Enterprise ERP & Super App',
-    'Live Product Builds (ERP & POS)',
-    'Research & Editorial',
+    'Enterprise Delivery',
+    'Live Lab & Prototypes',
+    'Blueprints & Editorial',
   ] as CaseStudyCategory[],
 
+  /**
+   * Strictly ordered:
+   * Tier 1 (Enterprise Delivery) -> Tier 2 (Live Lab & Prototypes) -> Tier 3 (Blueprints & Editorial)
+   */
   caseStudies: [
+    // ================= TIER 1: ENTERPRISE DELIVERY =================
     {
       id: 'medical-erp-turnaround',
-      indexLabel: 'CASE 01',
+      indexLabel: 'Case 01',
       title: 'Medical Enterprise ERP Turnaround in 5 Months (BSD Plastic Surgery Clinic Ecosystem)',
       shortSummary:
-        'Rescued a 1+ year deadlocked international plastic surgery clinic ERP in BSD to 100% Satu Sehat EMR & Bea Cukai compliance with zero operational downtime.',
-      categories: ['Flagship Turnaround', 'Enterprise ERP & Super App'],
-      accent: 'teal',
-      badge: 'FLAGSHIP RESCUE',
+        'Rescued a 1+ year deadlocked international plastic surgery clinic ERP in BSD to 100% Satu Sehat EMR & Bea Cukai compliance with zero operational downtime via Partial Go-Live.',
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
+      accent: 'cobalt',
+      badge: 'Enterprise Delivery',
       visualPattern: 'medical-rescue',
       role: 'Senior IT Project Manager & Delivery Lead',
       sector: 'Healthcare & Medical Aesthetics',
@@ -382,9 +391,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: '5 Months', label: 'Full Rescue (3m Audit + 2m Remediation)' },
-        { value: '100%', label: 'Satu Sehat & Bea Cukai Compliance' },
-        { value: '0 Hours', label: 'Clinical Operational Downtime' },
+        { value: '5 Months', label: '3m Audit + 2m Rescue' },
+        { value: '100%', label: 'Satu Sehat & Bea Cukai' },
+        { value: '0 Hours', label: 'Operational Downtime' },
       ],
       deliverables: [
         'Forensic Clinical Gap & Risk Register',
@@ -395,71 +404,15 @@ export const PORTFOLIO_DATA = {
       inquiryTopic: 'ERP Turnaround & Solution Advisory',
     },
     {
-      id: 'super-app-consolidation',
-      indexLabel: 'CASE 02',
-      title: 'Multi-Brand Super App Ecosystem Consolidation (8+ Brands · 60K–150K Users)',
-      shortSummary:
-        'Consolidated 8+ fragmented consumer brands into a unified Super App loyalty and commerce backbone, driving +35% cross-brand conversion across 60K–150K active users.',
-      categories: ['Enterprise ERP & Super App'],
-      accent: 'cobalt',
-      badge: 'ENTERPRISE SCALE',
-      visualPattern: 'super-app',
-      role: 'Solution Architect & Digital Ecosystem PM',
-      sector: 'Multi-Brand Consumer & Retail Holding',
-      organization: 'Multi-Brand Retail & Hospitality Group',
-      timeline: '12 Months · Multi-Release Program',
-      techStack: [
-        'Super App Architecture',
-        'RESTful & WebSocket APIs',
-        'Unified Loyalty CRM',
-        'Odoo ERP Backend',
-        'Cross-Brand Wallet',
-      ],
-      problemContext: [
-        'Holding group operated 8+ distinct consumer brands on siloed apps, disconnected POS databases, and separate promotional budgets—preventing unified customer identity or cross-brand retention.',
-        'Marketing spend leaked into repetitive customer re-acquisition while finance struggled to reconcile voucher liabilities and loyalty point burn rates across subsidiaries.',
-      ],
-      strategicActions: [
-        {
-          phase: 'Phase 01',
-          title: 'Unified Identity & API Gateway Blueprint',
-          detail:
-            'Architected a single SSO customer profile and real-time RESTful/WebSocket API layer synchronizing order events, tier balances, and promo eligibility between mobile endpoints and ERP back-offices.',
-        },
-        {
-          phase: 'Phase 02',
-          title: 'Cross-Brand Commercial & Loyalty Engine',
-          detail:
-            'Engineered earn-and-burn mechanics enabling customers acquired through one flagship brand to seamlessly discover and redeem offers across all 8+ sister brands.',
-        },
-        {
-          phase: 'Phase 03',
-          title: 'Phased Brand Onboarding & Telemetry',
-          detail:
-            'Migrated 60K–150K active users across staged release cohorts with zero wallet balance discrepancies and real-time executive cohort dashboards.',
-        },
-      ],
-      impactMetrics: [
-        { value: '60K–150K', label: 'Consolidated Active Ecosystem Users' },
-        { value: '8+ Brands', label: 'Unified Under One Super App' },
-        { value: '+35%', label: 'Multi-Brand Cross-Selling Lift' },
-      ],
-      deliverables: [
-        'Super App Domain & API Integration Spec',
-        'Cross-Brand Loyalty Liability Accounting Flow',
-        'Staged User Migration & Rollback Governance',
-        'Executive Commercial Conversion Telemetry',
-      ],
-      inquiryTopic: 'Product Architecture & Commercial Systems',
-    },
-    {
       id: 'multi-sector-erp-scale',
-      indexLabel: 'CASE 03',
+      indexLabel: 'Case 02',
       title: 'Scaling 7+1 Multi-Sector Enterprise ERP Implementations (Fast-Track Lead)',
       shortSummary:
         'Delivered 7 enterprise ERP deployments and 1 critical reimplementation rescue over 2.5 years for 150+ daily concurrent operators across Supply Chain, Education & F&B.',
-      categories: ['Flagship Turnaround', 'Enterprise ERP & Super App'],
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
       accent: 'cobalt',
+      badge: 'Enterprise Delivery',
       visualPattern: 'multi-sector-erp',
       role: 'Lead ERP Specialist & IT Project Manager',
       sector: 'Supply Chain · Education · F&B',
@@ -497,9 +450,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: '7 + 1', label: 'Enterprise Rollouts + Critical Rescue' },
-        { value: '150+', label: 'Daily Concurrent ERP Operators' },
-        { value: '3+ Sectors', label: 'Supply Chain, Education & F&B' },
+        { value: '7 + 1', label: 'Rollouts + Rescue' },
+        { value: '150+', label: 'Concurrent Operators' },
+        { value: '3+ Sectors', label: 'Cross-Industry Scale' },
       ],
       deliverables: [
         'Reusable Enterprise BRS Framework',
@@ -510,170 +463,74 @@ export const PORTFOLIO_DATA = {
       inquiryTopic: 'Full-Time Senior Leadership Role',
     },
     {
-      id: 'warkop-pd-28-commerce-os',
-      indexLabel: 'CASE 04',
-      title: 'Warkop PD 28 — Micro-Enterprise Commerce OS & Local Growth Engine',
+      id: 'super-app-consolidation',
+      indexLabel: 'Case 03',
+      title: 'Regional Super App & Enterprise ERP Integration (8+ Brands · 60K–150K Users)',
       shortSummary:
-        'Founder-led live F&B field lab uniting an offline-first POS with immutable cash/kasbon ledgers, B2B Jumat Berkah conversion web storefront, and hyperlocal Google Maps SEO.',
-      categories: ['Live Product Builds (ERP & POS)'],
-      accent: 'coral',
-      badge: 'LIVE FIELD LAB',
-      visualPattern: 'warkop-live',
-      role: 'Product Architect & Commercial Strategist',
-      sector: 'Micro-Enterprise F&B & Local Retail',
-      organization: 'Warkop PD 28 (Live Operating Field Lab)',
-      timeline: 'Live Production Operating System',
+        'Consolidated 8+ fragmented consumer brands into a unified Super App loyalty and commerce backbone with Oracle Apex & custom ERP, driving +35% cross-brand conversion across 60K–150K active users.',
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
+      accent: 'cobalt',
+      badge: 'Enterprise Delivery',
+      visualPattern: 'super-app',
+      role: 'Solution Architect & Digital Ecosystem PM',
+      sector: 'Multi-Brand Consumer & Retail Holding',
+      organization: 'Multi-Brand Retail & Hospitality Group',
+      timeline: '12 Months · Multi-Release Program',
       techStack: [
-        'Offline-First POS',
-        'Immutable Cash & Kasbon Ledger',
-        '2-Min Background Sync',
-        'Conversion Web Storefront',
-        'Google Maps & WhatsApp Funnel',
+        'Super App Architecture',
+        'Oracle Apex & Custom ERP',
+        'RESTful & WebSocket APIs',
+        'Unified Loyalty CRM',
+        'Cross-Brand Wallet',
       ],
       problemContext: [
-        'Traditional neighborhood F&B outlets face relentless cash drawer leakage, unrecorded regular-customer credit (kasbon), unstable internet connectivity, and zero structured digital acquisition.',
-        'Commercial off-the-shelf POS platforms either bloat the counter screen for non-technical operators or break completely during peak dinner rush Wi-Fi drops.',
+        'Holding group operated 8+ distinct consumer brands on siloed apps, disconnected POS databases, and separate promotional budgets—preventing unified customer identity or cross-brand retention.',
+        'Marketing spend leaked into repetitive customer re-acquisition while finance struggled to reconcile voucher liabilities and loyalty point burn rates across subsidiaries.',
       ],
       strategicActions: [
         {
-          phase: 'Layer 01 · POS Core',
-          title: 'Offline-First POS & Immutable Ledger',
+          phase: 'Phase 01',
+          title: 'Unified Identity & API Gateway Blueprint',
           detail:
-            'Engineered a high-speed tap-to-order counter app backed by an append-only immutable ledger separating cash drawer reconciliation from kasbon credit tabs with resilient 2-minute sync.',
+            'Architected a single SSO customer profile and real-time RESTful/WebSocket API layer synchronizing order events, tier balances, and promo eligibility between mobile endpoints and ERP back-offices.',
         },
         {
-          phase: 'Layer 02 · Storefront',
-          title: 'Conversion Web Storefront & B2B Calculator',
+          phase: 'Phase 02',
+          title: 'Cross-Brand Commercial & Loyalty Engine',
           detail:
-            'Built a fast mobile-first storefront featuring an interactive B2B "Jumat Berkah" bulk-box order calculator, WhatsApp instant checkout, and retention-driving secret menu unlocks.',
+            'Engineered earn-and-burn mechanics enabling customers acquired through one flagship brand to seamlessly discover and redeem offers across all 8+ sister brands.',
         },
         {
-          phase: 'Layer 03 · Local SEO',
-          title: 'Hyperlocal Google Maps Discovery Engine',
+          phase: 'Phase 03',
+          title: 'Phased Brand Onboarding & Telemetry',
           detail:
-            'Engineered QR-triggered patron review prompts and localized Google Business Profile optimization to convert street foot traffic into a compounding neighborhood search moat.',
+            'Migrated 60K–150K active users across staged release cohorts with zero wallet balance discrepancies and real-time executive cohort dashboards.',
         },
       ],
       impactMetrics: [
-        { value: 'Zero-Leak', label: 'Immutable Cash & Kasbon Integrity' },
-        { value: '2-Min Sync', label: 'Resilient Offline-First Counter POS' },
-        { value: 'Full-Stack', label: 'Database Truth to Local Conversion' },
+        { value: '60K–150K', label: 'Active Users' },
+        { value: '8+ Brands', label: 'Unified Ecosystem' },
+        { value: '+35%', label: 'Cross-Selling Lift' },
       ],
       deliverables: [
-        'Offline-First Counter POS Application',
-        'Append-Only Cash & Kasbon Reconciliation Engine',
-        'B2B Jumat Berkah Interactive Web Storefront',
-        'Hyperlocal Google Maps & WhatsApp Growth Loop',
+        'Super App Domain & API Integration Spec',
+        'Cross-Brand Loyalty Liability Accounting Flow',
+        'Staged User Migration & Rollback Governance',
+        'Executive Commercial Conversion Telemetry',
       ],
-      productPreviews: [
-        {
-          id: 'warkop-web',
-          label: 'Web Storefront & B2B Calculator',
-          caption:
-            'Conversion-focused mobile & desktop web storefront featuring the B2B Jumat Berkah bulk order calculator, instant WhatsApp checkout, and secret menu retention hook.',
-          imageUrl: MEDIA_ASSETS.warkopWebImg,
-          replicaType: 'warkop-web',
-        },
-        {
-          id: 'warkop-pos',
-          label: 'Offline-First Counter POS',
-          caption:
-            'Operator-friendly counter POS with sub-3-second tap-to-pay flow, immutable cash/kasbon ledger separation, and resilient 2-minute background cloud sync.',
-          imageUrl: MEDIA_ASSETS.warkopPosImg,
-          replicaType: 'warkop-pos',
-        },
-      ],
-      liveUrl: '',
-      liveLabel: 'Launch Warkop PD 28 Live Demo',
-      inquiryTopic: 'Product Architecture & Commercial Systems',
-    },
-    {
-      id: 'grocemart-erp-prototype',
-      indexLabel: 'CASE 05',
-      title: 'GroceMart ERP — Multi-Branch Organic & Modern Grocery Retail ERP',
-      shortSummary:
-        'Full 8-module retail ERP prototype engineered for 6 organic grocery branches featuring FEFO batch/expiry control, multi-UOM inventory, QRIS telemetry, COA financials & BPJPH/BPOM compliance.',
-      categories: ['Live Product Builds (ERP & POS)'],
-      accent: 'emerald',
-      badge: 'LIVE PROTOTYPE · 8 MODULES',
-      visualPattern: 'grocemart-live',
-      role: 'Principal Product Architect & ERP Designer',
-      sector: 'Modern Organic & Grocery Retail',
-      organization: 'GroceMart ERP Product Initiative',
-      timeline: '8 Modules · 6-Branch Retail Architecture',
-      techStack: [
-        '8-Module Retail ERP',
-        'FEFO Batch & Expiry Control',
-        'Multi-UOM Carton-to-Unit',
-        'QRIS & POS Telemetry',
-        'BPJPH Halal & BPOM Compliance',
-        'Automated COA Financials',
-      ],
-      problemContext: [
-        'Scaling organic and modern grocery retailers (3–15 branches) bleed 3–7% margin annually through perishable spoilage, broken carton-to-gram unit conversions, untracked inter-branch transfers, and fragmented halal/BPOM certification records.',
-        'Legacy ERPs demand heavy consultant fees and clumsy cashier screens, while lightweight cloud POS tools collapse once weighted-average COGS and multi-branch accounting are required.',
-      ],
-      strategicActions: [
-        {
-          phase: 'Core Operations',
-          title: '8 Integrated Retail Modules Across 6 Branches',
-          detail:
-            'Architected Executive Command Dashboard, Counter POS + QRIS Telemetry, FEFO Inventory & Multi-UOM, Purchasing & Supplier Receiving, Inter-Branch Transfers, BPJPH/BPOM Regulatory Registry, COA Financials, and Role-Based Audit Logs.',
-        },
-        {
-          phase: 'Shrinkage Control',
-          title: 'Automated FEFO Expiry Alerts & Blind Shift Close',
-          detail:
-            'Embedded First-Expired-First-Out stock rotation flags with automatic markdown alerts 14/7/3 days before expiry, paired with blind cashier shift-close reconciliation.',
-        },
-        {
-          phase: 'Executive UX',
-          title: 'High-Contrast Dark Emerald Command Interface',
-          detail:
-            'Designed a zero-clutter dark-emerald command surface (#062C22 + #10B981 telemetry) giving founders instant visibility into daily GMV, branch margin, QRIS settlement, and regulatory readiness.',
-        },
-      ],
-      impactMetrics: [
-        { value: '8 Modules', label: 'End-to-End Retail ERP Architecture' },
-        { value: '6 Branches', label: 'Real-Time Multi-Outlet Consolidation' },
-        { value: 'FEFO + BPOM', label: 'Shrinkage & Halal/BPJPH Safeguards' },
-      ],
-      deliverables: [
-        'Executive Multi-Branch Telemetry Dashboard',
-        'Branch Access & Role-Based Security Portal',
-        'FEFO Expiry & Multi-UOM Inventory Schema',
-        'BPJPH Halal & BPOM Compliance Ledger',
-      ],
-      productPreviews: [
-        {
-          id: 'grocemart-dashboard',
-          label: 'Executive Command Dashboard',
-          caption:
-            'Real-time 6-branch telemetry tracking consolidated daily sales, QRIS settlement velocity, FEFO expiry alerts, stock valuation, and BPJPH/BPOM compliance readiness.',
-          imageUrl: MEDIA_ASSETS.grocemartDashboardImg,
-          replicaType: 'grocemart-dashboard',
-        },
-        {
-          id: 'grocemart-login',
-          label: 'Branch Access & Role Portal',
-          caption:
-            'Multi-branch RBAC authentication gateway separating Holding CFO, Branch Managers, Purchasing Officers, and Shift Cashiers with immutable session auditing.',
-          imageUrl: MEDIA_ASSETS.grocemartLoginImg,
-          replicaType: 'grocemart-login',
-        },
-      ],
-      liveUrl: '',
-      liveLabel: 'Launch GroceMart ERP Prototype',
       inquiryTopic: 'Product Architecture & Commercial Systems',
     },
     {
       id: 'holding-financial-consolidation',
-      indexLabel: 'CASE 06',
+      indexLabel: 'Case 04',
       title: 'Holding-Level Financial Consolidation & Oracle Apex / Odoo Architecture',
       shortSummary:
         'Harmonized multi-entity Chart of Accounts and automated inter-company closing workflows across holding subsidiaries, accelerating monthly financial consolidation by 48%.',
-      categories: ['Enterprise ERP & Super App'],
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
       accent: 'cobalt',
+      badge: 'Enterprise Delivery',
       visualPattern: 'holding-finance',
       role: 'Solution Architect & Financial ERP Lead',
       sector: 'Multi-Entity Holding & Corporate Finance',
@@ -711,9 +568,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: '48% Faster', label: 'Holding Financial Consolidation Cycle' },
-        { value: '100% Mapped', label: 'Unified Multi-Entity COA Structure' },
-        { value: 'Audit-Ready', label: 'Automated Inter-Company Eliminations' },
+        { value: '-48%', label: 'Faster Close Cycle' },
+        { value: '100%', label: 'Multi-Entity COA Mapped' },
+        { value: 'Audit-Ready', label: 'Elimination Rules' },
       ],
       deliverables: [
         'Harmonized Group Chart of Accounts Blueprint',
@@ -725,12 +582,14 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'barcode-wms-supply-chain',
-      indexLabel: 'CASE 07',
+      indexLabel: 'Case 05',
       title: 'Supply Chain Barcode WMS & Inventory Reengineering (99.2% Accuracy)',
       shortSummary:
         'Reengineered warehouse receiving, put-away, and picking via handheld Barcode WMS integrated with ERP inventory ledgers—lifting peak stock accuracy to 99.2%.',
-      categories: ['Enterprise ERP & Super App'],
-      accent: 'teal',
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
+      accent: 'cobalt',
+      badge: 'Enterprise Delivery',
       visualPattern: 'barcode-wms',
       role: 'ERP Solution Architect & BPR Lead',
       sector: 'Supply Chain & Multi-Warehouse Distribution',
@@ -768,9 +627,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: '99.2%', label: 'Peak Physical-to-System Stock Accuracy' },
-        { value: 'Zero Stop', label: 'Eliminated Multi-Day Stock Opname Halts' },
-        { value: 'Real-Time', label: 'Scan-Validated Receiving & Dispatch' },
+        { value: '99.2%', label: 'Peak Stock Accuracy' },
+        { value: 'Zero Stop', label: 'No Annual Halt' },
+        { value: 'Real-Time', label: 'Scan Validation' },
       ],
       deliverables: [
         'Warehouse Zone & Bin Topology Spec',
@@ -781,63 +640,15 @@ export const PORTFOLIO_DATA = {
       inquiryTopic: 'ERP Turnaround & Solution Advisory',
     },
     {
-      id: 'omnichannel-skincare-laundry',
-      indexLabel: 'CASE 08',
-      title: 'Omnichannel Skincare & Laundry Chain Synchronization (0% Oversell)',
-      shortSummary:
-        'Connected physical retail POS, marketplace storefronts, and WhatsApp order pipelines into one live inventory allocation ledger achieving 0% oversell.',
-      categories: ['Enterprise ERP & Super App', 'Live Product Builds (ERP & POS)'],
-      accent: 'coral',
-      visualPattern: 'omnichannel-retail',
-      role: 'Commercial Systems Strategist & Solution Architect',
-      sector: 'Omnichannel Skincare & Service Laundry Retail',
-      organization: 'Multi-Channel Consumer & Service Brands',
-      timeline: '4 Months · Omnichannel Unification',
-      techStack: [
-        'Omnichannel Inventory Sync',
-        'POS & Marketplace APIs',
-        'WhatsApp Order Workflow',
-        'BOM & Service Tracking',
-        'Customer CRM',
-      ],
-      problemContext: [
-        'High-velocity promotional drops on marketplaces clashed with walk-in outlet purchases and WhatsApp reseller orders—triggering chronic overselling, manual order cancellations, and marketplace penalty points.',
-        'Service laundry branches lacked transparent order-stage status updates connecting intake POS tickets to production washing and customer pickup notifications.',
-      ],
-      strategicActions: [
-        {
-          phase: 'Inventory Spine',
-          title: 'Single Source of Stock Allocation',
-          detail:
-            'Centralized real-time stock buffers and channel reservation rules so every POS sale, marketplace checkout, or WhatsApp invoice decremented unified inventory instantaneously.',
-        },
-        {
-          phase: 'Service Pipeline',
-          title: 'Ticket-to-Delivery Status Automation',
-          detail:
-            'Structured end-to-end laundry order stages (Received → Wash → QC → Ready) triggering automated WhatsApp pickup reminders that boosted repeat retention.',
-        },
-      ],
-      impactMetrics: [
-        { value: '0%', label: 'Peak Campaign Oversell Rate' },
-        { value: 'Unified', label: 'POS + Marketplace + WhatsApp Ledger' },
-        { value: 'Faster TAT', label: 'Automated Customer Status Updates' },
-      ],
-      deliverables: [
-        'Omnichannel Buffer & Allocation Rules',
-        'Marketplace-to-ERP Webhook Integration Spec',
-        'Service Order Stage Tracking & WhatsApp Flows',
-      ],
-      inquiryTopic: 'Product Architecture & Commercial Systems',
-    },
-    {
       id: 'fleet-management-digitization',
-      indexLabel: 'CASE 09',
+      indexLabel: 'Case 06',
       title: 'Operational Fleet Management System Digitization',
       shortSummary:
         'End-to-end systems analysis and agile optimization transforming manual WhatsApp fleet dispatch and paper maintenance logs into real-time operational tracking.',
-      categories: ['Enterprise ERP & Super App'],
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
       accent: 'cobalt',
+      badge: 'Enterprise Delivery',
       visualPattern: 'fleet-ops',
       role: 'Systems Analyst & Agile Delivery Lead',
       sector: 'Logistics & Operational Fleet Management',
@@ -869,9 +680,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: 'Real-Time', label: 'Structured Live Fleet Tracking' },
-        { value: 'End-to-End', label: 'Trip Dispatch to Cost-per-KM Traceability' },
-        { value: 'Continuous', label: 'Agile Field-Validated Releases' },
+        { value: 'Real-Time', label: 'Fleet Tracking' },
+        { value: 'End-to-End', label: 'Cost-per-KM Ledger' },
+        { value: 'Continuous', label: 'Agile Releases' },
       ],
       deliverables: [
         'Fleet Domain Process & Data Architecture',
@@ -882,12 +693,14 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'higher-education-erp',
-      indexLabel: 'CASE 10',
+      indexLabel: 'Case 07',
       title: 'Higher Education Multi-Department ERP & ITIL Service Governance',
       shortSummary:
         'Modernized academic tuition billing, procurement approval matrices, and ITIL incident governance across university administrative units with structured audit traceability.',
-      categories: ['Enterprise ERP & Super App'],
-      accent: 'teal',
+      tier: 'tier1',
+      categories: ['Enterprise Delivery'],
+      accent: 'cobalt',
+      badge: 'Enterprise Delivery',
       visualPattern: 'higher-ed-erp',
       role: 'ERP Implementation Lead & ITIL Consultant',
       sector: 'Higher Education & Institutional Operations',
@@ -919,9 +732,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: 'Automated', label: 'Semester Tuition Reconciliation' },
-        { value: 'ITIL-Aligned', label: 'Structured Incident & Change SLAs' },
-        { value: 'Full Audit', label: 'Budget-Gated Procurement Approvals' },
+        { value: 'Automated', label: 'Tuition Reconciliation' },
+        { value: 'ITIL-Aligned', label: 'Service SLAs' },
+        { value: 'Full Audit', label: 'Budget Approvals' },
       ],
       deliverables: [
         'Institutional Billing & Receivables Architecture',
@@ -930,15 +743,266 @@ export const PORTFOLIO_DATA = {
       ],
       inquiryTopic: 'ERP Turnaround & Solution Advisory',
     },
+
+    // ================= TIER 2: LIVE LAB & PROTOTYPES =================
+    {
+      id: 'warkop-pd-28-commerce-os',
+      indexLabel: 'Case 08',
+      title: 'Warkop PD 28 — Micro-Enterprise Commerce OS & Local Growth Engine',
+      shortSummary:
+        'Self-initiated live F&B field lab uniting an offline-first POS (MODE DEMO AKTIF) with immutable cash/kasbon ledgers, live HPP & Laba Kotor calculation, B2B Jumat Berkah, Porsi Gantung, and Google Maps review funnel.',
+      tier: 'tier2',
+      categories: ['Live Lab & Prototypes'],
+      accent: 'teal',
+      badge: 'Live Field Lab · Self-Initiated Build',
+      visualPattern: 'warkop-live',
+      role: 'Product Architect & Commercial Strategist',
+      sector: 'Micro-Enterprise F&B & Local Retail',
+      organization: 'Warkop PD 28 (Self-Initiated Live Field Lab)',
+      timeline: 'Live Field Lab · Interactive Demo Active',
+      techStack: [
+        'Offline-First POS (MODE DEMO AKTIF)',
+        'Immutable Cash & Kasbon Ledger',
+        'Live HPP & Laba Kotor Engine',
+        'B2B Jumat Berkah & Porsi Gantung',
+        'Google Maps (g.page/r/.../review) Funnel',
+      ],
+      problemContext: [
+        'Traditional neighborhood F&B outlets face relentless cash drawer leakage, unrecorded regular-customer credit (kasbon), unstable internet connectivity, and zero structured digital acquisition.',
+        'Commercial off-the-shelf POS platforms either bloat the counter screen for non-technical operators or break completely during peak rush Wi-Fi drops.',
+      ],
+      strategicActions: [
+        {
+          phase: 'Layer 01 · POS Core',
+          title: 'Offline-First POS, Immutable Ledger & Live HPP',
+          detail:
+            'Built an operator-friendly counter POS running in MODE DEMO AKTIF with an append-only immutable ledger separating cash drawer reconciliation from kasbon tabs, real-time HPP & Laba Kotor calculation, and resilient 2-minute sync.',
+        },
+        {
+          phase: 'Layer 02 · Storefront',
+          title: 'B2B Jumat Berkah Calculator & Porsi Gantung',
+          detail:
+            'Engineered a mobile-first web storefront featuring an interactive B2B "Jumat Berkah" bulk-box order calculator, community "Porsi Gantung" meal-sharing flow, WhatsApp instant checkout, and secret menu unlocks.',
+        },
+        {
+          phase: 'Layer 03 · Local SEO',
+          title: 'Google Maps Review Loop (g.page/r/.../review)',
+          detail:
+            'Integrated direct QR-triggered patron prompts routing satisfied diners straight to the verified Google Maps g.page/r/.../review funnel to compound neighborhood discovery.',
+        },
+      ],
+      impactMetrics: [
+        { value: 'Immutable', label: 'Cash & Kasbon Ledger' },
+        { value: 'Live HPP', label: 'Laba Kotor Engine' },
+        { value: '2-Min Sync', label: 'Offline-First POS' },
+      ],
+      deliverables: [
+        'Offline-First Counter POS (MODE DEMO AKTIF)',
+        'Append-Only Cash, Kasbon & Live HPP Ledger',
+        'B2B Jumat Berkah & Porsi Gantung Web Storefront',
+        'Google Maps g.page/r/.../review QR Growth Funnel',
+      ],
+      productPreviews: [
+        {
+          id: 'warkop-web',
+          label: 'Web Storefront & B2B Calculator',
+          caption:
+            'Conversion-focused mobile & desktop web storefront featuring the B2B Jumat Berkah bulk order calculator, Porsi Gantung meal-sharing flow, instant WhatsApp checkout, and Google Maps review funnel.',
+          imageUrl: MEDIA_ASSETS.warkopWebImg,
+          replicaType: 'warkop-web',
+        },
+        {
+          id: 'warkop-pos',
+          label: 'Offline-First Counter POS',
+          caption:
+            'Counter POS running MODE DEMO AKTIF with sub-3-second tap-to-pay flow, immutable cash/kasbon ledger separation, live HPP & Laba Kotor calculation, and 2-minute background sync.',
+          imageUrl: MEDIA_ASSETS.warkopPosImg,
+          replicaType: 'warkop-pos',
+        },
+      ],
+      liveUrl: '',
+      liveLabel: 'Launch Warkop PD 28 Live Demo',
+      inquiryTopic: 'Product Architecture & Commercial Systems',
+    },
+    {
+      id: 'grocemart-erp-prototype',
+      indexLabel: 'Case 09',
+      title: 'GroceMart ERP — PT GroceMart Ritel Nusantara',
+      shortSummary:
+        'Full 8-module retail ERP working prototype engineered for 6 organic grocery branches featuring FEFO batch/expiry control, multi-UOM inventory, QRIS telemetry, COA financials & BPJPH/BPOM ≤30d compliance radar.',
+      tier: 'tier2',
+      categories: ['Live Lab & Prototypes'],
+      accent: 'teal',
+      badge: 'ERP Blueprint & Working Prototype',
+      simulatedDatasetNotice:
+        'Simulated Multi-Branch Dataset — Operational figures, 6-branch revenue, and QRIS/FEFO telemetry in this interactive prototype are simulated to demonstrate end-to-end Indonesian Grocery ERP architecture.',
+      visualPattern: 'grocemart-live',
+      role: 'Principal Product Architect & ERP Designer',
+      sector: 'Modern Organic & Grocery Retail',
+      organization: 'PT GroceMart Ritel Nusantara (Working Prototype)',
+      timeline: '8 Modules · 6-Branch Retail Architecture',
+      techStack: [
+        '8-Module Retail ERP',
+        'FEFO Batch & Expiry Control',
+        'Multi-UOM Carton-to-Unit',
+        'QRIS & POS Telemetry',
+        'BPJPH Halal & BPOM ≤30d Radar',
+        'Automated COA Financials',
+      ],
+      problemContext: [
+        'Scaling organic and modern grocery retailers (3–15 branches) bleed margin annually through perishable spoilage, broken carton-to-gram unit conversions, untracked inter-branch transfers, and fragmented halal/BPOM certification records.',
+        'Legacy ERPs demand heavy consultant fees and clumsy cashier screens, while lightweight cloud POS tools collapse once weighted-average COGS and multi-branch accounting are required.',
+      ],
+      strategicActions: [
+        {
+          phase: 'Core Operations',
+          title: '8 Integrated Retail Modules Across 6 Branches',
+          detail:
+            'Architected Executive Command Dashboard, Counter POS + QRIS Telemetry, FEFO Inventory & Multi-UOM, Purchasing & Supplier Receiving, Inter-Branch Transfers, BPJPH/BPOM ≤30d Regulatory Radar, COA Financials, and Role-Based Audit Logs.',
+        },
+        {
+          phase: 'Shrinkage Control',
+          title: 'Automated FEFO Expiry Alerts & Blind Shift Close',
+          detail:
+            'Embedded First-Expired-First-Out stock rotation flags with automatic markdown alerts 30/14/7/3 days before expiry, paired with blind cashier shift-close reconciliation.',
+        },
+        {
+          phase: 'Executive UX',
+          title: 'High-Contrast Dark Emerald Command Interface',
+          detail:
+            'Designed a zero-clutter dark-emerald command surface (#062C22 + #10B981 telemetry) inside the prototype workspace giving executives visibility into simulated 6-branch GMV, margin, QRIS settlement, and regulatory readiness.',
+        },
+      ],
+      impactMetrics: [
+        { value: '8 Modules', label: 'End-to-End Architecture' },
+        { value: '6 Branches', label: 'Simulated Telemetry' },
+        { value: '≤30d Radar', label: 'FEFO & BPJPH/BPOM' },
+      ],
+      deliverables: [
+        'Executive Multi-Branch Telemetry Dashboard',
+        'Branch Access & Role-Based Security Portal',
+        'FEFO Expiry & Multi-UOM Inventory Schema',
+        'BPJPH Halal & BPOM ≤30d Compliance Ledger',
+      ],
+      competitiveMatrix: [
+        {
+          platform: 'Odoo Enterprise',
+          multiUom: 'Strong (Complex Setup)',
+          fefoExpiry: 'Requires Config',
+          cashierControl: 'Moderate',
+          smeFit: 'High TCO for 1–5 Stores',
+        },
+        {
+          platform: 'Accurate Online',
+          multiUom: 'Good Accounting Focus',
+          fefoExpiry: 'Limited Floor UX',
+          cashierControl: 'Basic POS Add-on',
+          smeFit: 'Strong Finance, Weak POS',
+        },
+        {
+          platform: 'Local Cloud POS',
+          multiUom: 'Weak / Breaks COGS',
+          fefoExpiry: 'Rarely Supported',
+          cashierControl: 'Basic Shift Report',
+          smeFit: 'Fast Start, Breaks at Scale',
+        },
+        {
+          platform: 'GroceMart Blueprint',
+          multiUom: 'Native Atomic UOM',
+          fefoExpiry: 'Native FEFO + ≤30d Alerts',
+          cashierControl: 'Blind Close + Audit',
+          smeFit: 'Purpose-Built 1–20 Branches',
+        },
+      ],
+      productPreviews: [
+        {
+          id: 'grocemart-dashboard',
+          label: 'Executive Command Dashboard',
+          caption:
+            'Interactive 6-branch prototype dashboard modeling daily sales, QRIS settlement velocity, FEFO expiry alerts, stock valuation, and BPJPH/BPOM ≤30d compliance radar.',
+          imageUrl: MEDIA_ASSETS.grocemartDashboardImg,
+          replicaType: 'grocemart-dashboard',
+        },
+        {
+          id: 'grocemart-login',
+          label: 'Branch Access & Role Portal',
+          caption:
+            'Multi-branch RBAC authentication gateway separating Holding CFO, Branch Managers, Purchasing Officers, and Shift Cashiers with immutable session auditing.',
+          imageUrl: MEDIA_ASSETS.grocemartLoginImg,
+          replicaType: 'grocemart-login',
+        },
+      ],
+      liveUrl: '',
+      liveLabel: 'Launch GroceMart ERP Prototype',
+      inquiryTopic: 'Product Architecture & Commercial Systems',
+    },
+
+    // ================= TIER 3: BLUEPRINTS & EDITORIAL =================
+    {
+      id: 'omnichannel-skincare-laundry',
+      indexLabel: 'Case 10',
+      title: 'Omnichannel Skincare E-Commerce & Multi-Branch Laundry Operations',
+      shortSummary:
+        'System architecture blueprint designed to synchronize physical retail POS, marketplace storefronts, WhatsApp order pipelines, QR garment tracing, and digital-scale laundry intake into one unified operational ledger.',
+      tier: 'tier3',
+      categories: ['Blueprints & Editorial'],
+      accent: 'cobalt',
+      badge: 'Architecture Blueprint',
+      isBlueprint: true,
+      visualPattern: 'omnichannel-retail',
+      role: 'Commercial Systems Strategist & Solution Architect',
+      sector: 'Omnichannel Skincare & Multi-Branch Laundry',
+      organization: 'System Architecture Blueprint (Non-Live Concept)',
+      timeline: 'Architecture Blueprint · Design Specification',
+      techStack: [
+        'Omnichannel Sync Workflows',
+        'POS & Marketplace Webhooks',
+        'QR Garment Tracing',
+        'Digital-Scale Intake Integration',
+        'WhatsApp Status Automation',
+      ],
+      problemContext: [
+        'High-velocity promotional drops on marketplaces frequently clash with walk-in outlet purchases and WhatsApp reseller orders—exposing multi-channel retailers to stock-sync lag, cancellation risk, and marketplace penalties.',
+        'Multi-branch laundry operators lack standardized QR garment tracing, digital-scale weight verification at intake, and automated ticket-to-pickup status transparency across washing stages.',
+      ],
+      strategicActions: [
+        {
+          phase: 'Inventory Spine',
+          title: 'Channel Reservation & Stock-Sync Workflow',
+          detail:
+            'Specified centralized real-time stock buffers and webhook reservation rules so POS sales, marketplace checkouts, and WhatsApp invoices decrement a single authoritative inventory ledger.',
+        },
+        {
+          phase: 'Service Pipeline',
+          title: 'QR Tracing, Digital-Scale Intake & Risk Mitigation',
+          detail:
+            'Designed end-to-end garment tracking via printable QR tags linked to digital-scale weights, structured stage gates (Intake → Wash → QC → Ready), and automated WhatsApp pickup notifications to mitigate loss and billing disputes.',
+        },
+      ],
+      impactMetrics: [
+        { value: 'Sync Spec', label: 'Unified Ledger Design' },
+        { value: 'QR + Scale', label: 'Laundry Tracing Flow' },
+        { value: 'Risk Shield', label: 'Buffer & Stage Rules' },
+      ],
+      deliverables: [
+        'Omnichannel Buffer & Allocation Workflow Spec',
+        'Marketplace-to-ERP Webhook Integration Blueprint',
+        'QR Garment Tracing & Digital-Scale Intake Spec',
+        'WhatsApp Stage Notification & Risk Mitigation Matrix',
+      ],
+      inquiryTopic: 'Product Architecture & Commercial Systems',
+    },
     {
       id: 'indonesian-grocery-erp-blueprint',
-      indexLabel: 'CASE 11',
+      indexLabel: 'Case 11',
       title: 'Indonesian Grocery ERP Market & Architecture Blueprint (2027 Research)',
       shortSummary:
-        'Deep vertical product study benchmarking Odoo, Accurate & local POS ecosystems to solve multi-UOM carton-to-unit COGS, FEFO expiry control, and cashier leakage for Indonesian SMEs.',
-      categories: ['Research & Editorial'],
-      accent: 'amber',
-      badge: 'STRATEGIC RESEARCH · 2027',
+        'Deep vertical product study benchmarking Odoo, Accurate & local POS ecosystems to design atomic multi-UOM carton-to-unit COGS, FEFO expiry control, and cashier leakage safeguards for Indonesian SMEs.',
+      tier: 'tier3',
+      categories: ['Blueprints & Editorial'],
+      accent: 'cobalt',
+      badge: 'Architecture Blueprint',
+      isBlueprint: true,
       visualPattern: 'grocery-blueprint',
       role: 'Principal Product Strategist & Market Researcher',
       sector: 'Indonesian SME Grocery & Minimarket Retail',
@@ -953,7 +1017,7 @@ export const PORTFOLIO_DATA = {
       ],
       problemContext: [
         'Indonesian independent groceries and regional minimarkets sit trapped between simplistic cashier apps (which corrupt inventory on carton breaks) and heavyweight ERPs priced beyond SME margins.',
-        'Chronic margin leaks stem from three unsolved technical gaps: multi-UOM conversion (Carton → Pack → Unit), unmanaged batch expiry spoilage, and unverified shift-close cash variances.',
+        'Margin risk concentrates around three structural architecture gaps: multi-UOM conversion (Carton → Pack → Unit), unmanaged batch expiry spoilage, and unverified shift-close cash variances.',
       ],
       strategicActions: [
         {
@@ -970,9 +1034,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: 'Multi-UOM', label: 'Carton → Pack → Unit COGS Integrity' },
-        { value: '4 Platforms', label: 'Odoo, Accurate & Local POS Matrix' },
-        { value: '2027 Ready', label: 'Commercial & Product Go-To-Market Spec' },
+        { value: 'Multi-UOM', label: 'Atomic COGS Model' },
+        { value: '4 Platforms', label: 'Competitive Matrix' },
+        { value: '2027 Spec', label: 'SME GTM Architecture' },
       ],
       deliverables: [
         'Indonesian Grocery ERP Competitive Matrix',
@@ -1014,12 +1078,14 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'executive-storytelling-brs',
-      indexLabel: 'CASE 12',
+      indexLabel: 'Case 12',
       title: 'Executive Storytelling, Journalism & Technical Persuasion (13K+ LinkedIn)',
       shortSummary:
-        'Transforming S1 Communication, IDN Times journalism roots, and SEO discipline into bulletproof BRS documentation, C-Suite alignment decks, and an organic 13K+ LinkedIn audience.',
-      categories: ['Research & Editorial'],
-      accent: 'emerald',
+        'Transforming S1 Communication, IDN Times journalism roots, and SEO discipline into bulletproof BRS documentation, C-Suite alignment decks, and an organic 13K+ LinkedIn authority.',
+      tier: 'tier3',
+      categories: ['Blueprints & Editorial'],
+      accent: 'cobalt',
+      badge: 'Leadership & Adoption Enabler',
       visualPattern: 'executive-editorial',
       role: 'Editorial Strategist & Executive Communicator',
       sector: 'Enterprise Advisory · Executive Writing · Thought Leadership',
@@ -1051,9 +1117,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: '13K+', label: 'Organic LinkedIn Executive Network' },
-        { value: 'Zero-Jargon', label: 'Decision-Ready BRS & Board Decks' },
-        { value: 'High Trust', label: 'Bridging Engineering & C-Suite Goals' },
+        { value: '13K+', label: 'LinkedIn Authority' },
+        { value: 'Zero-Jargon', label: 'BRS & Board Decks' },
+        { value: 'High Trust', label: 'Stakeholder Alignment' },
       ],
       deliverables: [
         'Executive BRS Documentation Standard',
@@ -1080,7 +1146,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Compliance Shielding & BRS Lock',
       description:
         'Neutralize acute exposure first (Satu Sehat, Bea Cukai, BPOM, inventory leakage) and lock unambiguous Business Requirement Specifications before build.',
-      accent: 'coral',
+      accent: 'cobalt',
     },
     {
       number: '03',
@@ -1088,7 +1154,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Lean Data & Workflow Design',
       description:
         'Design clean multi-UOM, COA, API, or offline-first POS architectures—stripping feature bloat so the system mirrors how value actually moves.',
-      accent: 'teal',
+      accent: 'cobalt',
     },
     {
       number: '04',
@@ -1096,7 +1162,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Middle-Ground Phased Cutover',
       description:
         'Execute disciplined partial-to-full go-lives and parallel runs that protect live daily revenue operations with zero operational downtime.',
-      accent: 'amber',
+      accent: 'cobalt',
     },
     {
       number: '05',
@@ -1104,7 +1170,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Change Management & Commercial Scale',
       description:
         'Anchor daily operator adoption through super-user playbooks and executive KPIs that connect clean operational truth directly to commercial growth.',
-      accent: 'emerald',
+      accent: 'cobalt',
     },
   ] as ProcessStep[],
 
@@ -1121,7 +1187,7 @@ export const PORTFOLIO_DATA = {
       issuer: 'Microsoft / Coursera Professional Certificate',
       credentialId: 'DQC0W18BCTKS',
       verifiedLabel: 'AI Product Strategy',
-      accent: 'emerald',
+      accent: 'cobalt',
     },
   ] as CredentialItem[],
 
@@ -1175,7 +1241,7 @@ export const PORTFOLIO_DATA = {
       id: 'middle-ground-strategy',
       title: 'The Middle Ground Strategy: Rescuing a 1-Year Stalled Clinic ERP in 5 Months',
       category: 'Turnaround Playbook',
-      accent: 'teal',
+      accent: 'cobalt',
       readTime: '6 min read',
       publishedLabel: 'Case Essay · LinkedIn',
       excerpt:
@@ -1196,7 +1262,7 @@ export const PORTFOLIO_DATA = {
       id: 'warmindo-grocemart-architecture',
       title: 'From Warmindo POS to Multi-Branch Grocery ERP: Lessons in Real-World Architecture',
       category: 'Product & Retail',
-      accent: 'coral',
+      accent: 'teal',
       readTime: '5 min read',
       publishedLabel: 'Field Lab Notes · LinkedIn',
       excerpt:
@@ -1246,13 +1312,13 @@ export const PORTFOLIO_DATA = {
       {
         period: 'Multi-Brand Digital Program',
         role: 'Solution Architect & Commercial Systems Strategist',
-        organization: 'Enterprise Holding & Omnichannel Retail Programs',
+        organization: 'Enterprise Holding & Omnichannel Architecture Programs',
         location: 'Indonesia',
         summary:
-          'Architected multi-brand Super App consolidation (8+ brands, 60K–150K active users) and omnichannel skincare/laundry synchronization (0% oversell).',
+          'Architected multi-brand Super App consolidation (8+ brands, 60K–150K active users) and designed omnichannel skincare & multi-branch laundry synchronization blueprints.',
         highlights: [
           'Lifted multi-brand cross-selling by +35% through unified loyalty CRM and real-time RESTful/WebSocket API integration.',
-          'Eliminated peak-campaign oversell across physical POS, marketplaces, and WhatsApp order pipelines.',
+          'Designed omnichannel stock-sync workflows, QR garment tracing, and digital-scale intake specifications.',
         ],
       },
       {
@@ -1261,7 +1327,7 @@ export const PORTFOLIO_DATA = {
         organization: 'GroceMart ERP Prototype & Warkop PD 28 Commerce OS',
         location: 'Indonesia',
         summary:
-          'Engineered an 8-module multi-branch organic grocery ERP prototype (6 branches, FEFO, BPJPH/BPOM, COA, QRIS) and a live offline-first F&B POS + local SEO growth engine.',
+          'Engineered an 8-module multi-branch organic grocery ERP working prototype (6 branches simulated telemetry, FEFO, BPJPH/BPOM ≤30d radar, COA, QRIS) and a self-initiated offline-first F&B POS + local SEO growth lab.',
         highlights: [
           'Authored the 2027 Indonesian Grocery ERP Market & Architecture Blueprint benchmarking Odoo, Accurate, and local POS vendors.',
         ],
@@ -1289,7 +1355,7 @@ export const PORTFOLIO_DATA = {
       'Offline-First POS & Immutable Ledgers',
       'ITIL Audit & Python/SQL Diagnostics',
       'Hybrid Waterfall-Agile PMO & Bulletproof BRS',
-      'Omnichannel Sync & Hyperlocal Growth SEO',
+      'Omnichannel Sync Blueprints & Hyperlocal Growth SEO',
     ],
   },
 
