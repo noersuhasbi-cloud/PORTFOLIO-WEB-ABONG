@@ -214,7 +214,7 @@ export const HeroBauhausMosaic: React.FC = () => {
       <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-[calc(100%-1.5rem)] rounded-lg border border-[#E5EAF0] bg-[#FFFFFF]/95 px-3 py-2 shadow-[0_6px_18px_rgba(3,62,107,0.12)] backdrop-blur-xs">
         <div className="flex items-center gap-2 text-xs font-semibold text-[#212529]">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#0284C7]" aria-hidden="true" />
-          <span className="truncate">Mochammad Noer Suhasbi · Odoo 17 Certified</span>
+          <span className="truncate">Noer Suhasbi · Odoo 17 Certified</span>
         </div>
       </div>
     </div>

@@ -163,26 +163,48 @@ export const ProductScreenPreview: React.FC<{
 
 /* Authentic Warkop PD 28 Product UI (Warm amber/terracotta/emerald strictly inside browser frame) */
 const WarkopWebReplica: React.FC<{ compact: boolean }> = ({ compact }) => (
-  <div className="flex h-full w-full flex-col justify-between bg-[#FFFDF9] p-3 text-[#212529] sm:p-4">
-    <div className="flex items-center justify-between border-b border-[#F27438]/20 pb-2">
+  <div className="flex h-full w-full flex-col justify-between gap-2 bg-[#FFFDF9] p-3 text-[#212529] sm:p-4">
+    <div className="flex items-center justify-between border-b border-[#F27438]/20 pb-1.5">
       <div className="flex items-center gap-1.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#E63946]" />
         <span className="font-display text-xs font-extrabold tracking-tight text-[#212529]">
           WARKOP PD 28
         </span>
       </div>
-      <span className="rounded bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-semibold text-[#B45309]">
+      <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-semibold text-[#B45309]">
         B2B &amp; Local Storefront
       </span>
     </div>
 
-    <div className={`grid grid-cols-12 gap-2.5 ${compact ? 'my-auto py-1.5' : 'my-auto py-3'}`}>
+    {/* Compact Visually Rich Storefront Hero Block — Zero Empty Top Space */}
+    <div className="rounded-lg border border-[#F27438]/25 bg-gradient-to-r from-[#FFF7ED] via-[#FFFDF9] to-[#FEF3C7]/70 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <div className="min-w-0">
+          <div className="font-display text-[11px] font-extrabold leading-tight text-[#212529] sm:text-xs">
+            Lapar Tengah Malam? Bubur Hangat &amp; Indomie Tanpa Antre
+          </div>
+          <div className="mt-0.5 text-[9px] font-medium text-[#7C2D12]">
+            Harga Asli Warung · 07.00–02.00 WIB
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          <span className="rounded-full bg-[#FFFFFF] px-2 py-0.5 text-[8px] font-semibold text-[#C2410C] shadow-2xs">
+            Takeaway
+          </span>
+          <span className="rounded-full bg-[#15803D]/10 px-2 py-0.5 text-[8px] font-semibold text-[#15803D]">
+            B2B Box
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div className={`grid grid-cols-12 gap-2.5 ${compact ? 'flex-1' : 'flex-1 py-0.5'}`}>
       <div className="col-span-7 flex flex-col justify-between rounded-lg border border-[#F27438]/25 bg-[#FFF7ED] p-2.5">
         <div>
           <span className="text-[9px] font-semibold text-[#C2410C]">
             B2B Jumat Berkah Calculator
           </span>
-          <div className="mt-1 font-display text-xs font-bold leading-tight text-[#212529] sm:text-sm">
+          <div className="mt-1 font-display text-xs font-bold leading-tight text-[#212529] sm:text-[13px]">
             Bulk Package Estimator &amp; Porsi Gantung
           </div>
         </div>
@@ -375,7 +397,7 @@ const GroceMartLoginReplica: React.FC<{ compact: boolean }> = ({ compact }) => (
 
 /**
  * Unified Iconic Ocean Blue Modular Geometric Pattern Headers (Cases 01–07, 10–12)
- * Zero JetBrains Mono — crisp Inter & Plus Jakarta Sans SVG typography.
+ * Clean Inter & Plus Jakarta Sans SVG typography.
  */
 const OceanDomainPattern: React.FC<{ pattern: CaseVisualPattern }> = ({
   pattern,
@@ -519,11 +541,11 @@ const OceanDomainPattern: React.FC<{ pattern: CaseVisualPattern }> = ({
           )}
           <line x1="28" y1="144" x2="232" y2="144" stroke="#38BDF8" strokeWidth="3" />
           <circle cx="370" cy="148" r="64" fill="#FFFFFF" stroke="#0284C7" strokeWidth="8" />
-          <text x="331" y="149" fontSize="22" fontFamily="Plus Jakarta Sans, sans-serif" fill="#212529" fontWeight="800">
-            99.2%
+          <text x="327" y="146" fontSize="16" fontFamily="Plus Jakarta Sans, sans-serif" fill="#212529" fontWeight="800">
+            Real-Time
           </text>
-          <text x="329" y="169" fontSize="10" fontFamily="Inter, sans-serif" fill="#0369A1" fontWeight="600">
-            WMS Accuracy
+          <text x="331" y="168" fontSize="10" fontFamily="Inter, sans-serif" fill="#0369A1" fontWeight="600">
+            Stock Control
           </text>
         </svg>
       );
@@ -636,7 +658,7 @@ const OceanDomainPattern: React.FC<{ pattern: CaseVisualPattern }> = ({
           <rect x="64" y="130" width="268" height="10" rx="5" fill="#033E6B" />
           <rect x="64" y="150" width="212" height="10" rx="5" fill="#BAE6FD" />
           <text x="64" y="198" fontSize="13" fontFamily="Plus Jakarta Sans, sans-serif" fill="#212529" fontWeight="700">
-            IDN Times → Bulletproof BRS → 13K+ LinkedIn
+            Editorial → Bulletproof BRS → 13K+ LinkedIn
           </text>
           <circle cx="386" cy="158" r="28" fill="#033E6B" />
           <text x="366" y="163" fontSize="13" fontFamily="Plus Jakarta Sans, sans-serif" fill="#FFFFFF" fontWeight="800">

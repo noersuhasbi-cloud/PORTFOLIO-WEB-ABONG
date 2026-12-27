@@ -47,18 +47,18 @@ export const CvModal: React.FC<CvModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#033E6B]/50 p-3 backdrop-blur-[2px] sm:p-6"
+      className="cv-print-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#033E6B]/50 p-3 backdrop-blur-[2px] sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="executive-cv-title"
       onClick={onClose}
     >
       <div
-        className="cv-print-root relative flex max-h-[92vh] w-full max-w-[880px] flex-col overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#FFFFFF] shadow-2xl"
+        className="cv-print-root relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#FFFFFF] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Non-Printable Action Bar */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#E5EAF0] bg-[#F8FBFE] px-5 py-3.5 sm:px-8">
+        {/* Non-Printable Action Bar — Aligned to exact max-w-4xl px-6 sm:px-10 content rhythm */}
+        <div className="no-print print:hidden flex flex-wrap items-center justify-between gap-3 border-b border-[#E5EAF0] bg-[#F8FBFE] px-6 py-3.5 sm:px-10">
           <div className="text-xs font-semibold text-[#0369A1]">
             Executive Profile &amp; Career Dossier
           </div>
@@ -86,9 +86,9 @@ export const CvModal: React.FC<CvModalProps> = ({
         </div>
 
         {/* Printable A4 Executive Document */}
-        <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
+        <div className="cv-print-scroll flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
           {/* Header */}
-          <div className="flex flex-col justify-between gap-4 border-b-2 border-[#033E6B] pb-6 sm:flex-row sm:items-end">
+          <div className="cv-avoid-break flex flex-col justify-between gap-4 border-b-2 border-[#033E6B] pb-6 sm:flex-row sm:items-end">
             <div>
               <h2
                 id="executive-cv-title"
@@ -102,13 +102,29 @@ export const CvModal: React.FC<CvModalProps> = ({
             </div>
             <div className="space-y-1 text-xs text-[#495057] sm:text-right">
               <div>{profile.location}</div>
-              <div>{profile.email}</div>
-              <div>LinkedIn: {profile.linkedinFollowers} Network</div>
+              <div>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-medium text-[#026AA7] hover:underline"
+                >
+                  {profile.email}
+                </a>
+              </div>
+              <div>
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#026AA7] hover:underline"
+                >
+                  {profile.linkedinDisplay}
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Executive Summary */}
-          <section className="mt-6">
+          <section className="cv-avoid-break mt-6">
             <h3 className="text-xs font-bold text-[#0369A1]">
               Executive Profile
             </h3>
@@ -118,7 +134,7 @@ export const CvModal: React.FC<CvModalProps> = ({
           </section>
 
           {/* 5 KPI Summary Strip */}
-          <section className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#E5EAF0] bg-[#E5EAF0] sm:grid-cols-5">
+          <section className="cv-avoid-break mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#E5EAF0] bg-[#E5EAF0] sm:grid-cols-5">
             {kpis.map((kpi) => (
               <div key={kpi.label} className="bg-[#F8FBFE] p-3">
                 <div className="font-display text-base font-bold tabular-nums text-[#212529]">
@@ -131,23 +147,28 @@ export const CvModal: React.FC<CvModalProps> = ({
             ))}
           </section>
 
-          {/* Leadership & Experience */}
+          {/* Experience & Selected Mandates */}
           <section className="mt-8">
             <h3 className="border-b border-[#E5EAF0] pb-2 text-xs font-bold text-[#0369A1]">
               Experience &amp; Selected Mandates
             </h3>
 
-            <div className="mt-4 space-y-6">
+            <div className="mt-5 space-y-6">
               {cv.experience.map((exp) => (
-                <div key={`${exp.organization}-${exp.role}`}>
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                    <h4 className="font-display text-sm font-bold text-[#212529]">
-                      {exp.role}{' '}
-                      <span className="font-medium text-[#495057]">
-                        — {exp.organization}
-                      </span>
-                    </h4>
-                    <span className="text-xs font-semibold tabular-nums text-[#026AA7]">
+                <div
+                  key={`${exp.organization}-${exp.role}`}
+                  className="cv-avoid-break"
+                >
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <h4 className="font-display text-sm font-bold text-[#212529]">
+                        {exp.role}{' '}
+                        <span className="font-medium text-[#495057]">
+                          — {exp.organization}
+                        </span>
+                      </h4>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center self-start whitespace-nowrap rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1 text-xs font-medium text-[#0369A1]">
                       {exp.period}
                     </span>
                   </div>
@@ -174,7 +195,7 @@ export const CvModal: React.FC<CvModalProps> = ({
           </section>
 
           {/* Certifications & Education */}
-          <section className="mt-8 grid grid-cols-1 gap-6 border-t border-[#E5EAF0] pt-6 sm:grid-cols-2">
+          <section className="cv-avoid-break mt-8 grid grid-cols-1 gap-6 border-t border-[#E5EAF0] pt-6 sm:grid-cols-2">
             <div>
               <h3 className="text-xs font-bold text-[#0369A1]">
                 Official Certifications
@@ -183,7 +204,7 @@ export const CvModal: React.FC<CvModalProps> = ({
                 {credentials.map((cred) => (
                   <div
                     key={cred.credentialId}
-                    className="rounded-lg border border-[#E5EAF0] bg-[#F8FBFE] p-3.5"
+                    className="cv-avoid-break rounded-lg border border-[#E5EAF0] bg-[#F8FBFE] p-3.5"
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#212529]">
                       <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
@@ -203,7 +224,7 @@ export const CvModal: React.FC<CvModalProps> = ({
               </h3>
               <div className="mt-3 space-y-3">
                 {education.map((edu) => (
-                  <div key={edu.institution}>
+                  <div key={edu.institution} className="cv-avoid-break">
                     <div className="text-xs font-bold text-[#212529]">
                       {edu.institution}
                     </div>
@@ -217,7 +238,7 @@ export const CvModal: React.FC<CvModalProps> = ({
           </section>
 
           {/* Core Competencies */}
-          <section className="mt-7 border-t border-[#E5EAF0] pt-5">
+          <section className="cv-avoid-break mt-7 border-t border-[#E5EAF0] pt-5">
             <h3 className="text-xs font-bold text-[#0369A1]">
               Core Competencies
             </h3>
@@ -227,7 +248,7 @@ export const CvModal: React.FC<CvModalProps> = ({
           </section>
 
           {/* Non-Printable Bottom Action */}
-          <div className="no-print mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-5">
+          <div className="no-print print:hidden mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-5">
             <span className="inline-flex items-center rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1 text-xs font-medium text-[#0369A1]">
               {profile.availability}
             </span>

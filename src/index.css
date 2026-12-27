@@ -90,33 +90,68 @@
   }
 }
 
-/* Dedicated A4 Print Rules for Executive CV / Career Dossier Modal */
-@media print {
-  @page {
-    size: A4;
-    margin: 14mm;
-  }
+/* Bulletproof A4 Print Rules for Executive CV / Career Dossier Modal */
+@page {
+  size: A4;
+  margin: 12mm;
+}
 
+@media print {
+  html,
   body {
+    height: auto !important;
+    overflow: visible !important;
     background: #FFFFFF !important;
     color: #212529 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-  body.printing-cv .no-print {
+  body.printing-cv .no-print,
+  body.printing-cv header,
+  body.printing-cv main,
+  body.printing-cv footer {
     display: none !important;
+  }
+
+  body.printing-cv .cv-print-backdrop {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   body.printing-cv .cv-print-root {
     position: static !important;
     inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
     max-height: none !important;
     overflow: visible !important;
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
     background: #FFFFFF !important;
+  }
+
+  body.printing-cv .cv-print-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+  }
+
+  body.printing-cv .cv-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }

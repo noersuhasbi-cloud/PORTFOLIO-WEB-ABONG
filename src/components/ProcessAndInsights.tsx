@@ -219,7 +219,7 @@ export const ProcessAndInsights: React.FC<ProcessAndInsightsProps> = ({
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#033E6B] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0284C7]"
               >
                 <span>Follow on LinkedIn ({profile.linkedinFollowers})</span>

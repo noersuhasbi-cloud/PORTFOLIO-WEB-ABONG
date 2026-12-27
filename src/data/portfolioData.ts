@@ -153,13 +153,14 @@ export const MEDIA_ASSETS = {
 
 export const PORTFOLIO_DATA = {
   profile: {
-    fullName: 'Mochammad Noer Suhasbi',
-    wordmark: 'SUHASBI',
+    fullName: 'Noer Suhasbi',
+    wordmark: 'Noer Suhasbi',
     roleTitle: 'Senior ERP Project Manager, Solution Architect & Commercial Systems Strategist',
     availability: 'Available for Senior Leadership & ERP Advisory',
     location: 'Jakarta, Indonesia',
-    email: 'noer.suhasbi@email.com',
-    linkedinUrl: 'https://www.linkedin.com/in/mochammadnoersuhasbi',
+    email: 'noersuhasbi@gmail.com',
+    linkedinUrl: 'https://www.linkedin.com/in/noersuhasbi/',
+    linkedinDisplay: 'linkedin.com/in/noersuhasbi',
     linkedinFollowers: '13K+',
     portraitUrl: MEDIA_ASSETS.portraitImg,
     portraitBadge: 'Odoo 17 Certified · Lead Specialist',
@@ -229,9 +230,9 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
     },
     {
-      value: '8+ & 7+1',
-      label: 'Enterprise Rollouts & Rescues',
-      sublabel: 'Super Apps, Multi-Sector ERPs & Critical Turnarounds',
+      value: '8+',
+      label: 'Enterprise ERP Implementations',
+      sublabel: 'Multi-Sector Rollouts, Super Apps & Critical Turnarounds',
       accent: 'cobalt',
     },
     {
@@ -241,9 +242,9 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
     },
     {
-      value: '99.2%',
-      label: 'Peak Inventory Accuracy',
-      sublabel: '& 48% Faster Holding Financial Consolidation',
+      value: '100%',
+      label: 'Regulatory & Audit Compliance',
+      sublabel: 'Satu Sehat, Bea Cukai & Enterprise IT Governance',
       accent: 'cobalt',
     },
     {
@@ -321,7 +322,7 @@ export const PORTFOLIO_DATA = {
       accent: 'cobalt',
       subtitle: 'Vertical Mastery & Frontline Revenue',
       items: [
-        'Healthcare & Medical Aesthetics (EMR, Satu Sehat, Bea Cukai)',
+        'Healthcare & Specialized Clinics (EMR, Satu Sehat, Bea Cukai)',
         'Modern Organic & Grocery Retail (BPJPH/BPOM, FEFO Shrinkage Control)',
         'Supply Chain, Logistics & Barcode WMS',
         'F&B Chains, Micro-Retail POS, Omnichannel Skincare & Laundry',
@@ -355,7 +356,7 @@ export const PORTFOLIO_DATA = {
       badge: 'Enterprise Delivery',
       visualPattern: 'medical-rescue',
       role: 'Senior IT Project Manager & Delivery Lead',
-      sector: 'Healthcare & Medical Aesthetics',
+      sector: 'Healthcare & Specialized Clinics',
       organization: 'BSD International Plastic Surgery Clinical Ecosystem',
       timeline: '5 Months (3m Analysis + 2m Remediation)',
       techStack: [
@@ -416,7 +417,7 @@ export const PORTFOLIO_DATA = {
       visualPattern: 'multi-sector-erp',
       role: 'Lead ERP Specialist & IT Project Manager',
       sector: 'Supply Chain · Education · F&B',
-      organization: 'Lintang Utama Infotek',
+      organization: 'Multi-Sector ERP Consulting Practice',
       timeline: '2.5 Years · Fast-Track Lead Specialist',
       techStack: [
         'Odoo 17 ERP',
@@ -583,9 +584,9 @@ export const PORTFOLIO_DATA = {
     {
       id: 'barcode-wms-supply-chain',
       indexLabel: 'Case 05',
-      title: 'Supply Chain Barcode WMS & Inventory Reengineering (99.2% Accuracy)',
+      title: 'Supply Chain Barcode WMS & Real-Time Inventory Reengineering',
       shortSummary:
-        'Reengineered warehouse receiving, put-away, and picking via handheld Barcode WMS integrated with ERP inventory ledgers—lifting peak stock accuracy to 99.2%.',
+        'Reengineered warehouse receiving, put-away, and picking via handheld Barcode WMS integrated with ERP inventory ledgers—eliminating critical stock discrepancies via unified scan-to-ledger sync.',
       tier: 'tier1',
       categories: ['Enterprise Delivery'],
       accent: 'cobalt',
@@ -627,9 +628,9 @@ export const PORTFOLIO_DATA = {
         },
       ],
       impactMetrics: [
-        { value: '99.2%', label: 'Peak Stock Accuracy' },
+        { value: 'Real-Time', label: 'Stock Control Sync' },
         { value: 'Zero Stop', label: 'No Annual Halt' },
-        { value: 'Real-Time', label: 'Scan Validation' },
+        { value: 'Scan-First', label: 'Eliminated Stockouts' },
       ],
       deliverables: [
         'Warehouse Zone & Bin Topology Spec',
@@ -652,8 +653,8 @@ export const PORTFOLIO_DATA = {
       visualPattern: 'fleet-ops',
       role: 'Systems Analyst & Agile Delivery Lead',
       sector: 'Logistics & Operational Fleet Management',
-      organization: 'Lintang Utama Infotek',
-      timeline: 'Oct 2025 – Present',
+      organization: 'Enterprise ERP Delivery Practice',
+      timeline: 'Systems Analysis Mandate',
       techStack: [
         'Fleet Operations System',
         'Agile Systems Analysis',
@@ -827,7 +828,7 @@ export const PORTFOLIO_DATA = {
     {
       id: 'grocemart-erp-prototype',
       indexLabel: 'Case 09',
-      title: 'GroceMart ERP — PT GroceMart Ritel Nusantara',
+      title: 'GroceMart ERP (Multi-Branch Retail Prototype)',
       shortSummary:
         'Full 8-module retail ERP working prototype engineered for 6 organic grocery branches featuring FEFO batch/expiry control, multi-UOM inventory, QRIS telemetry, COA financials & BPJPH/BPOM ≤30d compliance radar.',
       tier: 'tier2',
@@ -835,11 +836,11 @@ export const PORTFOLIO_DATA = {
       accent: 'teal',
       badge: 'ERP Blueprint & Working Prototype',
       simulatedDatasetNotice:
-        'Simulated Multi-Branch Dataset — Operational figures, 6-branch revenue, and QRIS/FEFO telemetry in this interactive prototype are simulated to demonstrate end-to-end Indonesian Grocery ERP architecture.',
+        'Simulated Multi-Branch Retail Environment — Operational figures, 6-branch revenue, and QRIS/FEFO telemetry in this interactive prototype are simulated to demonstrate end-to-end Indonesian Grocery ERP architecture.',
       visualPattern: 'grocemart-live',
       role: 'Principal Product Architect & ERP Designer',
       sector: 'Modern Organic & Grocery Retail',
-      organization: 'PT GroceMart Ritel Nusantara (Working Prototype)',
+      organization: 'Simulated Multi-Branch Retail Environment',
       timeline: '8 Modules · 6-Branch Retail Architecture',
       techStack: [
         '8-Module Retail ERP',
@@ -1081,7 +1082,7 @@ export const PORTFOLIO_DATA = {
       indexLabel: 'Case 12',
       title: 'Executive Storytelling, Journalism & Technical Persuasion (13K+ LinkedIn)',
       shortSummary:
-        'Transforming S1 Communication, IDN Times journalism roots, and SEO discipline into bulletproof BRS documentation, C-Suite alignment decks, and an organic 13K+ LinkedIn authority.',
+        'Transforming S1 Communication, national digital media & editorial contributor roots, and SEO discipline into bulletproof BRS documentation, C-Suite alignment decks, and an organic 13K+ LinkedIn authority.',
       tier: 'tier3',
       categories: ['Blueprints & Editorial'],
       accent: 'cobalt',
@@ -1089,7 +1090,7 @@ export const PORTFOLIO_DATA = {
       visualPattern: 'executive-editorial',
       role: 'Editorial Strategist & Executive Communicator',
       sector: 'Enterprise Advisory · Executive Writing · Thought Leadership',
-      organization: 'IDN Times Roots → C-Suite Delivery & 13K+ LinkedIn Network',
+      organization: 'National Digital Media & Editorial Contributor → 13K+ LinkedIn Network',
       timeline: 'Ongoing Executive Practice',
       techStack: [
         'BRS Technical Authoring',
@@ -1235,7 +1236,7 @@ export const PORTFOLIO_DATA = {
         'Turning adoption around starts before a single module is configured. Discovery happens shoulder-to-shoulder with operators—mapping the exact exceptions that break happy-path diagrams. Translating those realities into plain-language Business Requirement Specifications (BRS) ensures every trade-off is explicitly signed off.',
         'When frontline staff experience the ERP as operational relief rather than bureaucratic policing, adoption stops being an HR enforcement battle and becomes daily habit.',
       ],
-      linkedinUrl: 'https://www.linkedin.com/in/mochammadnoersuhasbi',
+      linkedinUrl: 'https://www.linkedin.com/in/noersuhasbi/',
     },
     {
       id: 'middle-ground-strategy',
@@ -1256,7 +1257,7 @@ export const PORTFOLIO_DATA = {
         'Traditional project management instincts push leaders into two bad traps: either delay launch another six months chasing 100% feature parity, or force a chaotic overnight switch that halts patient intake and triggers clinical revolt.',
         'Instead, we executed the Middle Ground Strategy. Three months of disciplined forensic analysis and clinical BPR aligned admins, nurses, pharmacists, and finance on exact patient-to-ledger truth. Then two months of intensive phased remediation launched regulatory shielding first (Satu Sehat EMR & Bea Cukai compliance) before completing end-to-end integration with zero operational downtime.',
       ],
-      linkedinUrl: 'https://www.linkedin.com/in/mochammadnoersuhasbi',
+      linkedinUrl: 'https://www.linkedin.com/in/noersuhasbi/',
     },
     {
       id: 'warmindo-grocemart-architecture',
@@ -1277,18 +1278,18 @@ export const PORTFOLIO_DATA = {
         'At a busy neighborhood counter or an organic grocery branch managing perishable batches, every extra tap slows checkout and every broken carton-to-gram conversion silently distorts COGS. Building an offline-first POS with immutable cash/kasbon tracking alongside a multi-branch FEFO and BPJPH/BPOM retail ERP proved that simplicity at the counter and rigor in the ledger are not opposites.',
         'Those exact architectural principles scale directly back into enterprise turnarounds: respect frontline latency, guard financial truth at the data layer, and connect operations directly to commercial revenue.',
       ],
-      linkedinUrl: 'https://www.linkedin.com/in/mochammadnoersuhasbi',
+      linkedinUrl: 'https://www.linkedin.com/in/noersuhasbi/',
     },
   ] as EditorialArticle[],
 
   cv: {
     executiveSummary:
-      'Senior IT Project Manager, Solution Architect & Certified Odoo 17 Functional Consultant with 5+ years of end-to-end multi-industry leadership. Proven track record rescuing deadlocked enterprise ERPs (5-month medical clinic turnaround to 100% Satu Sehat & Bea Cukai compliance), consolidating 8+ consumer brands into a 60K–150K user Super App (+35% cross-selling), delivering 7+1 enterprise ERP rollouts, achieving 99.2% Barcode WMS inventory accuracy, and cutting holding financial consolidation time by 48%.',
+      'Senior IT Project Manager, Solution Architect & Certified Odoo 17 Functional Consultant with 5+ years of end-to-end multi-industry leadership. Proven track record rescuing deadlocked enterprise ERPs (5-month medical clinic turnaround to 100% Satu Sehat & Bea Cukai compliance), consolidating 8+ consumer brands into a 60K–150K user Super App (+35% cross-selling), delivering 8+ enterprise ERP implementations, establishing real-time Barcode WMS stock control, and cutting holding financial consolidation time by 48%.',
     experience: [
       {
-        period: 'Oct 2025 – Present',
+        period: 'Systems Analysis Mandate',
         role: 'Systems Analyst & Operational Fleet Digitization Lead',
-        organization: 'Lintang Utama Infotek',
+        organization: 'Enterprise ERP Delivery Practice',
         location: 'Jakarta, Indonesia',
         summary:
           'Leading end-to-end systems analysis and agile optimization for operational fleet management digitization.',
@@ -1300,13 +1301,13 @@ export const PORTFOLIO_DATA = {
       {
         period: '2.5-Year Fast-Track Tenure',
         role: 'Lead ERP Specialist & Senior IT Project Manager',
-        organization: 'Lintang Utama Infotek',
+        organization: 'Multi-Sector ERP Consulting Practice',
         location: 'Jakarta & Greater BSD, Indonesia',
         summary:
-          'Delivered 7 full-cycle enterprise ERP implementations and 1 critical medical ERP turnaround rescue across Healthcare, Supply Chain, Education, and F&B for 150+ daily concurrent operators.',
+          'Delivered 8+ enterprise ERP implementations including a critical medical ERP turnaround rescue across Healthcare, Supply Chain, Education, and F&B for 150+ daily concurrent operators.',
         highlights: [
           'Rescued a 1+ year deadlocked BSD plastic surgery clinic ERP in 5 months (3m analysis + 2m remediation) achieving 100% Satu Sehat & Bea Cukai compliance with zero downtime.',
-          'Standardized bulletproof BRS authoring, Hybrid Waterfall-Agile PMO governance, Barcode WMS (99.2% peak accuracy), and holding financial consolidation (-48% close cycle).',
+          'Standardized bulletproof BRS authoring, Hybrid Waterfall-Agile PMO governance, Real-Time Barcode WMS stock control, and holding financial consolidation (-48% close cycle).',
         ],
       },
       {
@@ -1335,7 +1336,7 @@ export const PORTFOLIO_DATA = {
       {
         period: 'Editorial & Communication Foundation',
         role: 'Journalist, SEO Strategist & Executive Writer',
-        organization: 'IDN Times Roots & LinkedIn Executive Desk (13K+)',
+        organization: 'National Digital Media & Editorial Contributor (13K+ LinkedIn)',
         location: 'Indonesia',
         summary:
           'Combined S1 Communication (Universitas Terbuka) and journalism roots into enterprise BRS clarity, C-Suite alignment decks, and a 13K+ organic LinkedIn professional audience.',

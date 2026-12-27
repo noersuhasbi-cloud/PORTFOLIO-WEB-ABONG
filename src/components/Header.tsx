@@ -14,16 +14,15 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onTalkClick }) =>
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[#E5EAF0] bg-[#FFFFFF]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[74px] lg:gap-6">
-        {/* Left: 3-Ribbon Ocean Blue Logo + SUHASBI® + Soft Ocean Blue Availability Pill */}
+        {/* Left: 3-Ribbon Ocean Blue Logo + Noer Suhasbi + Soft Ocean Blue Availability Pill */}
         <a
           href="#top"
           className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:rounded"
-          aria-label="Mochammad Noer Suhasbi Home"
+          aria-label="Noer Suhasbi Home"
         >
           <ThreeRibbonMark className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105" />
-          <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-[#212529] sm:text-xl">
+          <span className="font-display text-lg font-extrabold tracking-[-0.025em] text-[#212529] sm:text-xl">
             {PORTFOLIO_DATA.profile.wordmark}
-            <sup className="ml-0.5 text-[10px] font-bold text-[#0284C7]">®</sup>
           </span>
           <span
             className="hidden h-4 w-px bg-[#E5EAF0] 2xl:inline-block"

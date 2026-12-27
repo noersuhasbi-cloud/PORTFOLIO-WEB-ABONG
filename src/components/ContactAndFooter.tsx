@@ -56,7 +56,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
       `Company / Role: ${senderRole || '—'}`,
       `Topic: ${selectedTopic}`,
       '',
-      bodyText || 'Hello Mochammad Noer Suhasbi, I would like to discuss a potential engagement.',
+      bodyText || 'Hello Noer Suhasbi, I would like to discuss a potential engagement.',
     ].join('\n');
 
     return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -165,10 +165,10 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                     <a
                       href={profile.linkedinUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 underline-offset-4 hover:text-[#026AA7] hover:underline"
                     >
-                      <span>LinkedIn ({profile.linkedinFollowers} Network)</span>
+                      <span>{profile.linkedinDisplay}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-[#6C757D]" aria-hidden="true" />
                     </a>
                   </div>
@@ -347,9 +347,8 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
             <div className="md:col-span-5">
               <div className="flex items-center gap-2.5">
                 <ThreeRibbonMark className="h-6 w-6 shrink-0" />
-                <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-[#212529]">
+                <span className="font-display text-lg font-extrabold tracking-[-0.025em] text-[#212529]">
                   {profile.wordmark}
-                  <sup className="ml-0.5 text-[10px] font-bold text-[#0284C7]">®</sup>
                 </span>
               </div>
               <p className="mt-2.5 max-w-[42ch] text-xs leading-relaxed text-[#6C757D]">
@@ -382,10 +381,10 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                 <a
                   href={profile.linkedinUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 transition-colors hover:text-[#0284C7]"
                 >
-                  <span>LinkedIn ({profile.linkedinFollowers})</span>
+                  <span>{profile.linkedinDisplay}</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
